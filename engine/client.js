@@ -19,10 +19,20 @@
   cover.setAttribute("role", "status");
   cover.style.cssText =
     "position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;" +
-    "background:rgba(255,255,255,.96);font:16px/1.7 system-ui,'Segoe UI',Tahoma,sans-serif;color:#222;direction:rtl;text-align:center;padding:24px";
+    "background:#143A3B;font:16px/1.7 'Plex Arabic','Segoe UI',Tahoma,sans-serif;color:#fff;direction:rtl;text-align:center;padding:24px";
+  // the logo's arch fills while the server starts; it slows near the end, because the time left is not known
   cover.innerHTML =
-    '<div><div style="font-weight:700;font-size:18px">بيجهّز نسخة التجربة…</div>' +
-    '<div style="color:#555">أول مرة بتاخد من 10 لـ 30 ثانية. البيانات كلها وهمية وبتفضل على جهازك.</div></div>';
+    "<style>@font-face{font-family:'Plex Arabic';font-weight:400 700;src:url(" + engine + "../admin/fonts/ar-600.woff2)}" +
+    "@keyframes m365fill{0%{transform:translateY(100%)}45%{transform:translateY(38%)}100%{transform:translateY(8%)}}" +
+    "@media (prefers-reduced-motion:reduce){.m365f{animation:none!important;transform:translateY(40%)}}</style>" +
+    '<div><svg width="132" height="176" viewBox="0 0 132 176" aria-hidden="true" style="display:block;margin:0 auto 26px">' +
+    '<defs><clipPath id="m365a"><path d="M22 176V66a44 44 0 0 1 88 0v110z"/></clipPath></defs>' +
+    '<path d="M2 176V66a64 64 0 0 1 128 0v110" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>' +
+    '<g clip-path="url(#m365a)"><rect x="22" y="22" width="88" height="154" fill="#fff" fill-opacity=".1"/>' +
+    '<rect class="m365f" x="22" y="22" width="88" height="154" fill="#E2703F" style="animation:m365fill 26s cubic-bezier(.2,.7,.3,1) both"/></g></svg>' +
+    '<div style="font-weight:600;font-size:26px;direction:ltr">Microfinance 365</div>' +
+    '<div style="font-size:17px;margin-top:6px">بيجهّز نسخة التجربة</div>' +
+    '<div style="color:#CFE0DE;margin-top:2px">أول مرة بتاخد حوالي نص دقيقة</div></div>';
   let shown = false;
   const showCover = () => {
     if (shown || !document.body) return;
@@ -34,7 +44,7 @@
       if (e.data && (e.data.ready || e.data.failed)) {
         worker.removeEventListener("message", f);
         if (e.data.failed) {
-          cover.innerHTML = '<div style="font-weight:700">نسخة التجربة ما اشتغلتش. حدّث الصفحة وحاول تاني.</div>';
+          cover.innerHTML = '<div style="font-weight:600;font-size:18px">نسخة التجربة ما اشتغلتش. حدّث الصفحة وحاول تاني.</div>';
           showCover();
         } else cover.remove();
         ok();
