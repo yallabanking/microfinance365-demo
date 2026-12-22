@@ -2,94 +2,177 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#102827">
 <title>Microfinance 365 · نسخة تجريبية</title>
 <link rel="icon" type="image/png" href="app/favicon.png">
+<link rel="preload" href="admin/fonts/ar-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root{--brand:#C73E17;--brand-deep:#9C2F10;--ink:#1F1A17;--muted:#5E5550;--line:#E8E1DC;--paper:#FFFFFF;--wash:#FBF6F3}
+  @font-face{font-family:"Plex Arabic";src:url(admin/fonts/ar-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+  @font-face{font-family:"Plex Arabic";src:url(admin/fonts/ar-500.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+  @font-face{font-family:"Plex Arabic";src:url(admin/fonts/ar-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+  @font-face{font-family:"Plex Arabic";src:url(admin/fonts/la-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+  @font-face{font-family:"Plex Arabic";src:url(admin/fonts/la-500.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+  @font-face{font-family:"Plex Arabic";src:url(admin/fonts/la-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+
+  :root{
+    --night:#102827; --night-2:#173634; --night-line:rgba(255,255,255,.12);
+    --brand:#C73E17; --amber:#FC9E17;
+    --paper:#F6F2EE; --card:#FFFFFF; --ink:#1C1816; --muted:#6A605A; --line:#E6DDD6;
+    --r-lg:22px; --r-md:16px;
+    --ease:cubic-bezier(.22,.8,.24,1);
+  }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.7 "Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif}
-  main{max-width:880px;margin:0 auto;padding:32px 20px 48px}
-  header{display:flex;gap:16px;align-items:center;margin-bottom:8px}
-  header img{width:56px;height:56px;border-radius:14px}
-  h1{font-size:28px;line-height:1.3;margin:0}
-  .sub{color:var(--muted);margin:4px 0 0}
-  .lead{font-size:18px;margin:24px 0 28px;max-width:62ch}
-  .doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:32px}
-  a.door{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;
-         transition:border-color .15s ease-out, transform .15s ease-out}
-  a.door:hover{border-color:var(--brand);transform:translateY(-1px)}
-  a.door:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-  a.door b{display:block;font-size:19px;color:var(--brand-deep)}
-  a.door span{color:var(--muted)}
-  h2{font-size:20px;margin:32px 0 12px}
-  .wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:16px}
-  table{border-collapse:collapse;width:100%;min-width:520px}
-  th,td{text-align:start;padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{font-size:14px;color:var(--muted);font-weight:600;background:#FCFAF8}
-  tr:last-child td{border-bottom:0}
-  .num{font-family:Consolas,"Courier New",monospace;direction:ltr;unicode-bidi:isolate;font-size:16px}
-  .pw{display:inline-block;background:#FFF1EA;border:1px solid #F3C9B6;border-radius:8px;padding:2px 10px}
-  ul.notes{padding-inline-start:20px;color:var(--muted);margin:8px 0}
-  ul.notes li{margin:4px 0}
-  footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
-  footer b{color:var(--ink)}
-  footer .num{font-size:15px}
-  @media (prefers-reduced-motion:reduce){a.door{transition:none}a.door:hover{transform:none}}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Plex Arabic","Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+
+  /* the top: the app's own colours, the logo's arch as a quiet watermark */
+  .top{position:relative;overflow:hidden;background:var(--night);color:#fff;padding:48px 24px 112px}
+  .top::before{content:"";position:absolute;inset-inline-start:-120px;top:-160px;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(226,86,31,.32),rgba(226,86,31,0));pointer-events:none}
+  .top::after{content:"";position:absolute;inset-inline-end:-80px;bottom:-60px;width:360px;height:420px;
+    border:2px solid rgba(255,255,255,.06);border-bottom:0;border-radius:180px 180px 0 0;pointer-events:none}
+  .top-in{position:relative;max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:20px}
+  .top img{width:72px;height:72px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .top h1{margin:0;font-size:40px;line-height:1.15;font-weight:600}
+  .top h1 span{direction:ltr;unicode-bidi:isolate}
+  .top p{margin:6px 0 0;color:rgba(255,255,255,.74);font-size:17px}
+
+  main{position:relative;max-width:1040px;margin:-72px auto 0;padding:0 24px 40px;display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:0 18px 48px -24px rgba(16,40,39,.35)}
+  .panel h2{margin:0;font-size:15px;font-weight:600;color:var(--muted)}
+
+  /* the reporting chain: one rung per title, top to bottom */
+  .chain{padding:24px 24px 20px}
+  .chain h2{margin-bottom:14px}
+  .rungs{list-style:none;margin:0;padding:0;position:relative}
+  .rungs::before{content:"";position:absolute;inset-inline-start:33px;top:30px;bottom:30px;width:2px;
+    background:linear-gradient(var(--brand),var(--amber));border-radius:2px;transform-origin:top;animation:grow .7s var(--ease) both}
+  .rungs li{position:relative}
+  .rungs li + li{margin-top:8px}
+
+  .enter{box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:16px;text-decoration:none;
+    padding:12px;border-radius:var(--r-md);transition:background-color .18s var(--ease)}
+  .enter:hover{background:#FBF4EF}
+  .enter:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+  .enter:active{background:#F6E8DF}
+  .dot{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative;z-index:1;
+    background:var(--card);border:2px solid var(--brand);color:var(--brand)}
+  .dot svg{width:20px;height:20px}
+  .who{flex:1;min-width:0}
+  .who b{display:block;font-size:19px;font-weight:600;line-height:1.35}
+  .who > span{display:block;color:var(--muted);font-size:14.5px}
+  .go{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;color:var(--brand);
+    padding:8px 14px;border-radius:999px;background:#FCEEE6;transition:background-color .18s var(--ease),color .18s var(--ease)}
+  .go svg{width:16px;height:16px}
+  .enter:hover .go,.enter[aria-busy="true"] .go{background:var(--brand);color:#fff}
+
+  .side{display:grid;gap:24px}
+
+  /* the dashboard: dark, like a control room */
+  .desk{background:var(--night-2);border-color:transparent;color:#fff;padding:24px}
+  .desk h2{color:rgba(255,255,255,.66)}
+  .desk .enter{margin-top:12px;padding:16px;background:rgba(255,255,255,.06);border:1px solid var(--night-line)}
+  .desk .enter:hover{background:rgba(255,255,255,.1)}
+  .desk .enter:focus-visible{outline-color:var(--amber)}
+  .desk .dot{background:transparent;border-color:var(--amber);color:var(--amber)}
+  .desk .who > span{color:rgba(255,255,255,.66)}
+  .desk .go{background:var(--amber);color:#2A1604}
+  .desk .enter:hover .go,.desk .enter[aria-busy="true"] .go{background:#FFB547;color:#2A1604}
+
+  /* follow-up officer: beside the chain, watching it */
+  .follow{padding:24px}
+  .follow .enter{margin-top:12px;border:1px dashed #D9B9A8}
+  .follow .dot{border-style:dashed}
+
+  footer{max-width:1040px;margin:0 auto;padding:8px 24px 36px;color:var(--muted);font-size:14.5px;text-align:center}
+  footer b{color:var(--ink);font-weight:600}
+
+  @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  @media (max-width:820px){
+    main{grid-template-columns:1fr}
+    .side{order:-1}
+  }
+  @media (max-width:520px){
+    .top{padding:32px 18px 96px}
+    .top img{width:56px;height:56px;border-radius:14px}
+    .top h1{font-size:29px}
+    .top p{font-size:15.5px}
+    main{padding:0 14px 32px;gap:16px}
+    .side{gap:16px}
+    .chain,.desk,.follow{padding:18px 12px}
+    .enter{gap:12px;padding:10px}
+    .rungs::before{inset-inline-start:28px}
+    .dot{width:38px;height:38px}
+    .who b{font-size:17px}
+    .go .t{display:none}
+    .go{padding:10px}
+    footer .sep{display:none}
+    footer .num{display:block}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .rungs::before{animation:none}
+    .enter,.go{transition:none}
+  }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <img src="app/icons/Icon-192.png" alt="" onerror="this.remove()">
+<header class="top">
+  <div class="top-in">
+    <img src="app/icons/Icon-192.png" alt="" width="72" height="72">
     <div>
-      <h1>Microfinance 365</h1>
-      <p class="sub">نسخة تجريبية كاملة ببيانات وهمية</p>
+      <h1><span>Microfinance 365</span></h1>
+      <p>نسخة تجريبية ببيانات وهمية. اختار الحساب وهيدخل لوحده.</p>
     </div>
-  </header>
-
-  <p class="lead">جرّب التطبيق ولوحة التحكم بكل المميزات والصلاحيات، من مسؤول التمويل لحد مدير القطاع، ومسؤول المتابعة، والإدارة. كل الأسماء والأرقام هنا وهمية، وأي حاجة تعملها بتتحفظ على جهازك بس.</p>
-
-  <div class="doors">
-    <a class="door" href="app/"><b>افتح التطبيق</b><span>زي ما الموظف والمدير بيشوفوه على الموبايل</span></a>
-    <a class="door" href="admin/"><b>افتح لوحة التحكم</b><span>شاشات الإدارة: المتابعة، والطلبات، والإعدادات</span></a>
   </div>
+</header>
 
-  <h2>حسابات التجربة</h2>
-  <div class="wrap" tabindex="0" role="region" aria-label="حسابات التجربة">
-    <table>
-      <thead><tr><th>المسمى الوظيفي</th><th>الاسم</th><th>رقم الأوراكل</th></tr></thead>
-      <tbody>
-        <tr><td>مسؤول تمويل</td><td>محمد حسن (فريق أحمد السيد)</td><td class="num">900011</td></tr>
-        <tr><td>مسؤولة تمويل</td><td>نهى رمضان (فريق منى عبد الله)</td><td class="num">900022</td></tr>
-        <tr><td>مسؤول أول (مدير مباشر)</td><td>أحمد السيد</td><td class="num">900010</td></tr>
-        <tr><td>مسؤولة أولى (مدير مباشر)</td><td>منى عبد الله</td><td class="num">900020</td></tr>
-        <tr><td>مسؤولة جغرافية (مدير مباشر)</td><td>هالة الشافعي</td><td class="num">900003</td></tr>
-        <tr><td>مدير المنطقة (مدير مباشر)</td><td>ياسر عبد العزيز</td><td class="num">900002</td></tr>
-        <tr><td>مدير القطاع</td><td>خالد منصور</td><td class="num">900001</td></tr>
-        <tr><td>مسؤول المتابعة (بيتابع فريقين)</td><td>شريف النجار</td><td class="num">900030</td></tr>
-      </tbody>
-    </table>
+<main>
+  <section class="panel chain" aria-labelledby="t-app">
+    <h2 id="t-app">التطبيق، حسب التسلسل الوظيفي</h2>
+    <ul class="rungs">
+      <li><a class="enter" href="app/?as=900001"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span>
+        <span class="who"><b>مدير القطاع</b><span>خالد منصور · <span class="num">900001</span></span></span><span class="go"><span class="t">دخول</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a></li>
+      <li><a class="enter" href="app/?as=900002"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.1 3.4 9.9 1.6a2 2 0 0 0-1.8 0L3.1 3.7A2 2 0 0 0 2 5.5v14.2a1 1 0 0 0 1.4.9l4.7-2.1a2 2 0 0 1 1.8 0l4.2 1.9a2 2 0 0 0 1.8 0l5-2.2a2 2 0 0 0 1.1-1.8V4.3a1 1 0 0 0-1.4-.9l-4.7 2.1a2 2 0 0 1-1.8 0z"/><path d="M15 5.8v15M9 3.2v15"/></svg></span>
+        <span class="who"><b>مدير المنطقة</b><span>ياسر عبد العزيز · <span class="num">900002</span></span></span><span class="go"><span class="t">دخول</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a></li>
+      <li><a class="enter" href="app/?as=900003"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <span class="who"><b>مسؤول جغرافي</b><span>هالة الشافعي · <span class="num">900003</span></span></span><span class="go"><span class="t">دخول</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a></li>
+      <li><a class="enter" href="app/?as=900010"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+        <span class="who"><b>مسؤول أول</b><span>أحمد السيد · <span class="num">900010</span></span></span><span class="go"><span class="t">دخول</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a></li>
+      <li><a class="enter" href="app/?as=900011"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 20v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <span class="who"><b>مسؤول تمويل</b><span>محمد حسن · <span class="num">900011</span></span></span><span class="go"><span class="t">دخول</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a></li>
+    </ul>
+  </section>
+
+  <div class="side">
+    <section class="panel desk" aria-labelledby="t-desk">
+      <h2 id="t-desk">الإدارة</h2>
+      <a class="enter" href="admin/?auto"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span>
+        <span class="who"><b>لوحة التحكم</b><span>المتابعة والطلبات والإعدادات</span></span><span class="go"><span class="t">دخول</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a>
+    </section>
+
+    <section class="panel follow" aria-labelledby="t-follow">
+      <h2 id="t-follow">متابعة المسؤولين الأوائل</h2>
+      <a class="enter" href="app/?as=900030"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.1 12.3a1 1 0 0 1 0-.6 10.8 10.8 0 0 1 19.8 0 1 1 0 0 1 0 .6 10.8 10.8 0 0 1-19.8 0"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <span class="who"><b>مسؤول المتابعة</b><span>شريف النجار · <span class="num">900030</span></span></span><span class="go"><span class="t">دخول</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a>
+    </section>
   </div>
-  <p>كلمة المرور لكل الحسابات: <span class="num pw">Demo2026</span></p>
-  <p>كلمة مرور لوحة التحكم: <span class="num pw">Demo-Admin-2026</span></p>
-
-  <h2>قبل ما تبدأ</h2>
-  <ul class="notes">
-    <li>أول فتح بياخد من 10 لـ 30 ثانية لحد ما النسخة تجهز.</li>
-    <li>التطبيق هيطلب إذن الموقع زي النسخة الحقيقية (تتبع الموقع إجباري للموظفين). اسمح بيه عشان تكمّل.</li>
-    <li>جرّب تبعت طلب صرف من حساب مسؤول، وبعدين ادخل بحساب مديره ووافق عليه. الطلب اللي فوق 200 ألف يقدر المسؤول الأول يحوّله للمسؤولة الجغرافية.</li>
-    <li>من لوحة التحكم، صفحة «المستخدمون»، تقدر تضيف مسؤول متابعة وتختار المسؤولين الأوائل اللي هيتابعهم.</li>
-    <li>افتح التطبيق ولوحة التحكم في تابين جنب بعض: الرسايل والإشعارات اللي بتبعتها من اللوحة بتوصل للتطبيق.</li>
-    <li>المكالمات وإشعارات شاشة الموبايل وتتبع الموقع في الخلفية بتشتغل في التطبيق الحقيقي بس، مش في نسخة المتصفح دي.</li>
-    <li>العملاء الوهميين مالهمش أرقام تليفونات، عشان محدش يتصل برقم حقيقي بالغلط.</li>
-  </ul>
-
-  <footer>
-    تم الإنشاء والتصميم بواسطة <b>محمد عبدالهادي</b>، فرع كوم امبو · <span class="num">01030702005</span>
-  </footer>
 </main>
+
+<footer>تم الإنشاء والتصميم بواسطة <b>محمد عبدالهادي</b>، فرع كوم امبو<span class="sep"> · </span><span class="num">01030702005</span></footer>
+
+<script>
+  // a pressed button shows it is opening; coming back with the browser's back button clears it
+  document.querySelectorAll("a.enter").forEach(function (a) {
+    a.addEventListener("click", function () { a.setAttribute("aria-busy", "true"); });
+  });
+  window.addEventListener("pageshow", function () {
+    document.querySelectorAll("a.enter[aria-busy]").forEach(function (a) { a.removeAttribute("aria-busy"); });
+  });
+</script>
 </body>
 </html>
