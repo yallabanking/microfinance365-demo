@@ -854,17 +854,18 @@ async function refreshJobs() {
 async function users(main) {
   const d = await api("/users");
   main.innerHTML = `
-  <header class="page"><div><h1>المستخدمون والصلاحيات</h1><div class="muted">المدير هو أي حد له موظفين تحته. تقدر تغيّر الاسم والفرع والمدير وصلاحيات كل مستخدم وكلمة مروره.</div></div>
-    <div class="row"><button class="btn" id="upw">كلمة مرور جديدة لموظف</button><button class="btn ghost" id="uadd">إضافة مستخدم</button></div></header>
+  <header class="page"><div><h1>المستخدمون والصلاحيات</h1><div class="muted">المسمى بيتحدد لوحده من مكان الموظف في التسلسل (مسؤول تمويل، مسؤول أول، مسؤول جغرافي، مدير المنطقة، مدير القطاع)، وتقدر تغيّره من «تعديل». تقدر كمان تغيّر الاسم والفرع والمدير وصلاحيات كل مستخدم وكلمة مروره.</div></div>
+    <div class="row"><button class="btn" id="upw">كلمة مرور جديدة لموظف</button><button class="btn ghost" id="uadd">إضافة مستخدم</button><button class="btn ghost" id="ufol">إضافة مسؤول متابعة</button></div></header>
   <div id="sec"></div><div id="pend"></div>
   <section class="card"><div class="toolbar"><input type="text" id="uq" placeholder="بحث بالاسم أو الأوراكل أو المدير" aria-label="بحث في المستخدمين">
-    <select id="uf" aria-label="تصفية"><option value="">الكل</option><option value="manager">المديرين</option><option value="officer">المسؤولين</option>
+    <select id="uf" aria-label="تصفية"><option value="">الكل</option><option value="manager">المديرين</option><option value="officer">مسؤولين التمويل</option><option value="follower">مسؤولين المتابعة</option>
     <option value="disabled">الموقوفين</option><option value="locked">المقفولين</option><option value="online">متصلين الآن</option><option value="nopw">بدون كلمة مرور</option><option value="temp">لسه بكلمة مؤقتة</option></select></div><div id="utab"></div></section>`;
   let f = "";
-  const filt = r => !f || (f === "manager" ? r.role === "manager" : f === "officer" ? r.role !== "manager" : f === "disabled" ? r.disabled : f === "locked" ? r.locked : f === "nopw" ? !r.password : f === "temp" ? r.password === "temp" : r.sessions > 0);
+  const filt = r => !f || (f === "manager" ? r.role === "manager" : f === "officer" ? r.role === "officer" : f === "follower" ? r.role === "follower" : f === "disabled" ? r.disabled : f === "locked" ? r.locked : f === "nopw" ? !r.password : f === "temp" ? r.password === "temp" : r.sessions > 0);
   const tb = table($("#utab"), [
     {key:"name", label:"الاسم"}, {key:"oracle", label:"أوراكل", num:1},
-    {key:"role", label:"الدور", csv:r=>r.role === "manager" ? "مدير" : "مسؤول", html:r=>r.role === "manager" ? `مدير <span class="muted">(${fmtInt(r.teamSize)})</span>` : "مسؤول"},
+    {key:"title", label:"المسمى", sort:r=>(r.level || 0) * 1000 + (r.role === "follower" ? 500 : 0), csv:r=>r.title,
+      html:r=>`${esc(r.title || "")}${r.role === "manager" || r.role === "follower" ? ` <span class="muted">(${fmtInt(r.teamSize)})</span>` : ""}${r.titleSet ? ' <span class="pill mute" title="المسمى متغيّر من اللوحة">يدوي</span>' : ""}`},
     {key:"managerName", label:"المدير المباشر", html:r=>r.manager ? `<span class="clip" title="${esc(r.managerName || "")} ${r.manager}">${esc(r.managerName || r.manager)}</span>` : "—"},
     {key:"loans", label:"القروض", num:1, html:r=>fmtInt(r.loans)},
     {key:"password", label:"كلمة المرور", csv:r=>r.password === "set" ? "متضبطة" : r.password === "temp" ? "مؤقتة" : "بدون", html:r=>r.password === "set" ? '<span class="pill ok">متضبطة</span>' : r.password === "temp" ? '<span class="pill warn">مؤقتة</span>' : '<span class="pill mute">بدون</span>'},
@@ -878,13 +879,14 @@ async function users(main) {
       ${r.locked ? `<button class="btn ghost small" data-a="unlock" data-o="${r.oracle}">فك القفل</button>` : ""}
       ${r.sessions ? `<button class="btn ghost small" data-a="signout" data-o="${r.oracle}">إنهاء الجلسة</button>` : ""}
       ${r.device ? `<button class="btn ghost small" data-a="revoke-device" data-o="${r.oracle}">إلغاء الجهاز</button>` : ""}</div>`}],
-    d.users, {filter: filt, initialSort:["role",1], open:r=>r.oracle, exportAs:"المستخدمون"});
+    d.users, {filter: filt, initialSort:["title",1], open:r=>r.oracle, exportAs:"المستخدمون"});
   $("#uq").oninput = e => tb.search(e.target.value);
   $("#uf").onchange = e => { f = e.target.value; tb.redraw(); };
   showPending($("#pend"));
   const refresh = async () => { tb.setRows((await api("/users")).users); showPending($("#pend")); securityBanner($("#sec")); };
   securityBanner($("#sec"), refresh);
   $("#uadd").onclick = () => addUser(d.users, refresh);
+  $("#ufol").onclick = () => addFollower(d.users, refresh).catch(x => toast(x.message));
   $("#upw").onclick = () => newPassword(d.users, refresh);
   $("#utab").onclick = async e => {
     const ed = e.target.closest("button[data-edit]"); if (ed) return editUser(ed.dataset.edit, d.users, refresh).catch(x => toast(x.message));
@@ -919,8 +921,8 @@ async function securityBanner(el, done) {
 }
 function passwordsFile(rows) {
   const safe = v => { v = String(v ?? ""); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; };   // a name is never run as a formula
-  const csv = "\ufeff" + [["المدير المباشر","أوراكل المدير","الاسم","أوراكل","الدور","كلمة المرور المؤقتة"], ...rows.map(r =>
-    [r.managerName, r.manager, r.name, r.oracle, r.role === "manager" ? "مدير" : "مسؤول", r.password])].map(x => x.map(safe).join(",")).join("\r\n");
+  const csv = "\ufeff" + [["المدير المباشر","أوراكل المدير","الاسم","أوراكل","المسمى","كلمة المرور المؤقتة"], ...rows.map(r =>
+    [r.managerName, r.manager, r.name, r.oracle, r.title || (r.role === "manager" ? "مدير" : "مسؤول"), r.password])].map(x => x.map(safe).join(",")).join("\r\n");
   const save = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"})); a.download = "passwords.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); saved = true; };
   let saved = false;
   const dl = dialog(`<h2>اتصدرت ${fmtInt(rows.length)} كلمة مرور مؤقتة</h2>
@@ -981,7 +983,7 @@ function newPassword(all, done) {
     cur = u ? o : null; err("");
     $("#ngo", dl).disabled = !u;
     $("#nwho", dl).innerHTML = !o ? "اكتب رقم الأوراكل عشان يظهر الاسم." : !u ? "مفيش موظف بالرقم ده."
-      : `<b>${esc(u.name || "بدون اسم")}</b>، ${u.role === "manager" ? "مدير" : "مسؤول"}${u.managerName ? "، فريق " + esc(u.managerName) : ""}${u.disabled ? " · <b>الحساب موقوف</b>" : ""}`;
+      : `<b>${esc(u.name || "بدون اسم")}</b>، ${esc(u.title || "")}${u.managerName ? "، فريق " + esc(u.managerName) : ""}${u.disabled ? " · <b>الحساب موقوف</b>" : ""}`;
     if (!u) return;
     try { const p = await api(`/people/${o}/phone`); if (mine === ask_ && !$("#nph", dl).value.trim()) $("#nph", dl).value = p.phone || ""; } catch {}
   };
@@ -1030,6 +1032,9 @@ async function editUser(o, all, done) {
       <label class="field">الفرع<input type="text" id="eb" maxlength="60" value="${esc(v.branch || "")}" placeholder="من ملف T24"></label>
       <label class="field wide">أوراكل المدير المباشر<input type="text" id="em" list="plist" inputmode="numeric" value="${managerValue === "none" ? "" : managerValue}" placeholder="${u.manager && managerValue === "" ? `من الملف: ${u.manager} ${esc(u.managerName || "")}` : "من الملف"}"></label>
       <label class="row wide" ><input type="checkbox" id="enone" ${managerValue === "none" ? "checked" : ""}> بدون مدير</label>${personList(all)}
+      <label class="field wide">المسمى الوظيفي<select id="et"><option value="">تلقائي من التسلسل${v.title ? "" : ` (${esc(d.title)})`}</option>
+        ${d.titles.map(t => `<option ${v.title === t ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
+      ${v.follows || u.role === "follower" ? `<fieldset class="wide" style="margin:0"><legend>المسؤولين الأوائل اللي بيتابعهم (محتاج «طبّق التعديلات»)</legend><div id="efol"></div></fieldset>` : ""}
       <p class="muted wide" style="font-size:13px;margin:0">سيب الخانة فاضية عشان ترجع لقيمة الملف. الاسم والفرع والمدير محتاجين «طبّق التعديلات».</p>
       <fieldset class="wide" style="margin:0"><legend>ميزات لهذا المستخدم (بتوصل فورًا)</legend>
         ${Object.entries(d.featureLabels).map(([k, l]) => { const cur = v.features && k in v.features ? String(v.features[k]) : "";
@@ -1041,10 +1046,13 @@ async function editUser(o, all, done) {
     <div class="row" style="margin-top:16px"><button class="btn" id="esave">حفظ</button><button class="btn ghost" data-close>إغلاق</button>
       ${Object.keys(v).some(k => k !== "new") ? '<button class="btn danger" id="ereset">إلغاء كل تعديلات المستخدم</button>' : ""}</div>`);
   const err = m => { const e = $("#eerr", dl); e.textContent = m; e.classList.remove("hidden"); };
+  const fol = $("#efol", dl) ? await leadPicker($("#efol", dl), v.follows || u.follows || []) : null;
   $("#esave", dl).onclick = async () => {
     const features = {}; dl.querySelectorAll("[data-uf]").forEach(s => { if (s.value) features[s.dataset.uf] = s.value === "true"; });
+    const extra = fol ? {follows: fol()} : {};
+    if (fol && !extra.follows.length) return err("اختار مسؤول أول واحد على الأقل، أو امسح تعديلات المستخدم عشان يرجع مستخدم عادي");
     try { await api("/people/" + o, {method:"POST", body:JSON.stringify({name:$("#en", dl).value, branch:$("#eb", dl).value,
-        manager:$("#enone", dl).checked ? "none" : $("#em", dl).value.trim(), features})}); dl.close(); toast("تم الحفظ"); await done(); }
+        manager:$("#enone", dl).checked ? "none" : $("#em", dl).value.trim(), features, title:$("#et", dl).value, ...extra})}); dl.close(); toast("تم الحفظ"); await done(); }
     catch (x) { err(x.message); }
   };
   $("#epw", dl).onclick = async () => {
@@ -1071,6 +1079,52 @@ function addUser(all, done) {
       dl.close(); toast("اتضاف. طبّق التعديلات عشان يظهر"); await done(); }
     catch (x) { e.textContent = x.message; e.classList.remove("hidden"); }
   };
+}
+
+// The managers a follow-up officer can follow, with a search; the first level up (مسؤول أول) is listed first.
+async function leadPicker(box, chosen) {
+  const {leads} = await api("/leads"), on = new Set(chosen.map(Number));
+  box.innerHTML = `<input type="text" data-lq placeholder="بحث بالاسم أو الأوراكل" aria-label="بحث في المسؤولين الأوائل" style="width:100%;margin-bottom:8px">
+    <div class="muted" data-lcount style="font-size:13px;margin-bottom:6px"></div>
+    <div data-llist style="max-height:260px;overflow:auto;display:grid;gap:4px"></div>`;
+  const list = $("[data-llist]", box), count = () => $("[data-lcount]", box).textContent = `مختار ${fmtInt(on.size)}`;
+  const draw = q => {
+    q = (q || "").trim().toLowerCase();
+    list.innerHTML = leads.filter(l => !q || String(l.oracle).includes(q) || String(l.name || "").toLowerCase().includes(q)).map(l =>
+      `<label class="row" style="gap:8px;justify-content:flex-start"><input type="checkbox" value="${l.oracle}" ${on.has(l.oracle) ? "checked" : ""}>
+        <span><b>${esc(l.name || "بدون اسم")}</b> <span class="muted"><span class="ltr">${l.oracle}</span> · ${esc(l.title)} · فريق ${fmtInt(l.teamSize)}${l.managerName ? " · تحت " + esc(l.managerName) : ""}</span></span></label>`).join("")
+      || '<div class="muted">مفيش نتيجة</div>';
+  };
+  list.onchange = e => { const o = Number(e.target.value); e.target.checked ? on.add(o) : on.delete(o); count(); };
+  $("[data-lq]", box).oninput = e => draw(e.target.value);
+  draw(""); count();
+  return () => [...on];
+}
+async function addFollower(all, done) {
+  const byO = new Map(all.map(u => [String(u.oracle), u]));
+  const dl = dialog(`<h2>إضافة مسؤول متابعة</h2>
+    <p class="muted" style="font-size:13px;margin-top:0">بيدخل التطبيق برقم الأوراكل بتاعه، ويشوف أرقام ومتأخرات وتقييم ومواقع فرق المسؤولين الأوائل اللي تختارهم. بيشوف بس: ما بيسجّلش نتايج تواصل، ولا بيرد على طلبات الصرف.</p>
+    <div class="form"><label class="field">رقم الأوراكل<input type="text" id="fo" inputmode="numeric" autocomplete="off"></label>
+      <label class="field">اسم الموظف<input type="text" id="fn" maxlength="60"></label>
+      <div class="wide muted" id="fwho" aria-live="polite"></div>
+      <fieldset class="wide" style="margin:0"><legend>المسؤولين الأوائل اللي هيتابعهم</legend><div id="fl"></div></fieldset></div>
+    <div id="ferr" class="err hidden" role="alert"></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="fsave">إضافة</button><button class="btn ghost" data-close>إلغاء</button></div>`);
+  const err = m => { const e = $("#ferr", dl); e.textContent = m; e.classList.toggle("hidden", !m); };
+  const pick = await leadPicker($("#fl", dl), []);
+  $("#fo", dl).oninput = () => { const u = byO.get($("#fo", dl).value.trim());
+    $("#fwho", dl).innerHTML = u ? `الرقم ده لموظف موجود: <b>${esc(u.name || "")}</b> (${esc(u.title || "")}). هيبقى مسؤول متابعة بالفرق اللي تختارها.` : ""; };
+  $("#fsave", dl).onclick = async () => {
+    const o = $("#fo", dl).value.trim(), name = $("#fn", dl).value.trim(), follows = pick(), exists = byO.has(o);
+    if (!/^\d{1,9}$/.test(o)) return err("اكتب رقم الأوراكل");
+    if (!exists && !name) return err("اكتب اسم الموظف");
+    if (!follows.length) return err("اختار مسؤول أول واحد على الأقل");
+    err(""); $("#fsave", dl).disabled = true;
+    try { await api("/people/" + Number(o), {method:"POST", body:JSON.stringify({...(exists ? {} : {new:true}), ...(name ? {name} : {}), follows})});
+      dl.close(); toast("اتضاف. طبّق التعديلات عشان يقدر يدخل ويشوف الفرق"); await done(); }
+    catch (x) { err(x.message); $("#fsave", dl).disabled = false; }
+  };
+  $("#fo", dl).focus();
 }
 
 /* ---------- monthly targets, one file per month ---------- */
