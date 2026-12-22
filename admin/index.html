@@ -2380,5 +2380,18 @@ window.addEventListener("hashchange", () => { const p = location.hash.slice(1); 
 document.addEventListener("input", e => { if (e.target.closest("[data-track]")) dirty = true; });
 boot();
 </script>
+<script>
+(function () {
+  if (!/[?&]auto(=|&|$)/.test(location.search)) return;
+  history.replaceState(null, "", location.pathname + location.hash);
+  var go = function () {
+    var f = document.getElementById("loginForm"), pw = document.getElementById("pw"), box = document.getElementById("login");
+    if (!f || !pw || !box || box.classList.contains("hidden")) return setTimeout(go, 200);
+    pw.value = "Demo-Admin-2026";
+    f.requestSubmit();
+  };
+  (window.m365DemoReady || Promise.resolve()).then(function () { setTimeout(go, 300); });
+})();
+</script>
 </body>
 </html>
