@@ -127,8 +127,8 @@ h3{font-size:15px;font-weight:600}
 .rank button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px;border-radius:var(--r-s);cursor:pointer}
 .rank button:hover{background:var(--sunk)}.rank button:focus-visible{outline:2px solid var(--focus)}
 .rank .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rank .track{grid-column:1/-1;height:5px;border-radius:3px;background:var(--line);overflow:hidden}
-.rank .track i{display:block;height:100%;background:var(--t3);border-radius:3px}
+.rank .meter{grid-column:1/-1;height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.rank .meter i{display:block;height:100%;background:var(--t3);border-radius:3px}
 .seg{display:inline-flex;background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:3px}
 .seg button{border:0;background:transparent;min-height:36px;padding:0 16px;border-radius:7px;cursor:pointer;color:var(--muted);font-weight:500}
 .seg button[aria-selected=true]{background:var(--card);color:var(--text);font-weight:600;box-shadow:0 1px 2px rgba(10,30,30,.16)}
@@ -377,6 +377,51 @@ dialog.call[open]{display:flex;flex-direction:column}
 @media (pointer:coarse){.btn.small,nav button,.seg button{min-height:44px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{transition:none!important;animation:none!important}}
 .lnk{all:unset;cursor:pointer;font-weight:500}.lnk:focus-visible{outline:2px solid var(--focus);border-radius:4px}
+/* presentation: the overview on a big screen, one idea per slide */
+dialog.show{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;border-radius:0;padding:0;background:#143A3B;color:#fff;animation:fade var(--t-mid)}
+dialog.show[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.show header,.show footer{display:flex;align-items:center;gap:16px;padding:22px 48px;color:#CFE0DE;font-size:18px}
+.show header b{color:#fff;font-size:20px}.show header .when{margin-inline-start:auto}
+.show .slide{padding:0 48px;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4vh,48px);min-height:0;overflow:auto;animation:slidein .45s var(--ease)}
+@keyframes slidein{from{opacity:0;transform:translateX(-32px)}}
+.show h1{font-size:clamp(26px,3.2vw,44px);color:#fff}
+.show .huge{font-size:clamp(64px,11vw,168px);font-weight:600;line-height:1.05}.show .huge small{font-size:.32em;font-weight:500;color:#CFE0DE;margin-inline-start:14px}
+.show .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.show .trio .v{font-size:clamp(30px,4.4vw,64px);font-weight:600;line-height:1.3}.show .trio .l{font-size:clamp(15px,1.4vw,21px);color:#CFE0DE}
+.show .mix{display:flex;height:34px;gap:3px}.show .mix i{display:block;min-width:4px;border-radius:4px}
+.show .mixkey{display:flex;flex-wrap:wrap;gap:10px 32px;font-size:clamp(14px,1.3vw,19px);color:#CFE0DE}.show .mixkey i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-inline-end:8px}.show .mixkey b{color:#fff}
+.show .arches{height:min(48vh,460px);gap:clamp(6px,1.2vw,20px)}.show .arches .m{font-size:clamp(13px,1.2vw,18px);color:#CFE0DE}.show .arches .m b{color:#fff;font-size:clamp(15px,1.6vw,24px)}
+.show .arches .m .sky{width:min(100%,74px)}.show .arches .o{border-color:rgba(255,255,255,.55)}.show .arches .in{background:#EC8455}.show .arches .m.now .in{background:repeating-linear-gradient(135deg,#EC8455 0 6px,#C96A40 6px 9px)}
+.show .key{color:#CFE0DE;font-size:16px}.show .key .ko{border-color:rgba(255,255,255,.55)}.show .key .ki{background:#EC8455}.show .key span:nth-child(3) i{background:repeating-linear-gradient(135deg,#EC8455 0 3px,#C96A40 3px 5px)!important}
+.show .league{display:grid;gap:clamp(8px,1.8vh,18px)}.show .league div{display:grid;grid-template-columns:minmax(0,1.1fr) 3fr 6em;gap:24px;align-items:center;font-size:clamp(16px,1.7vw,26px)}
+.show .league .bar{height:16px;border-radius:8px;background:rgba(255,255,255,.12)}.show .league .bar span{background:#EC8455;border-radius:8px}.show .league .num{font-weight:600}
+.show .btn{background:rgba(255,255,255,.1);color:#fff;font-size:16px}.show .btn:hover{background:rgba(255,255,255,.2)}.show .btn:disabled{opacity:.35}
+.show .dots{margin-inline:auto;display:flex;gap:10px}.show .dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.3)}.show .dots i.on{background:#fff;width:28px;border-radius:5px}
+.show :focus-visible{outline-color:#6FD0D6}
+@media (max-width:720px){.show header,.show footer{padding:14px 16px;font-size:14px}.show .slide{padding:0 16px;justify-content:flex-start}.show .trio{grid-template-columns:1fr 1fr;gap:16px}}
+
+/* one page to print or save as PDF */
+#report{display:none}
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  html,body{background:#fff}
+  body.reporting>*:not(#report){display:none!important}
+  body.reporting #report{display:block;font-size:11.5px;color:#14211F;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #report *{animation:none!important}
+  #report .rhead{display:flex;align-items:center;gap:12px;border-bottom:3px solid #C73E17;padding-bottom:10px;margin-bottom:12px}
+  #report .rhead h1{font-size:19px}#report .rhead .when{margin-inline-start:auto;text-align:end;color:#52615F}
+  #report h2{font-size:13.5px;margin:14px 0 6px}
+  #report .statement{display:grid;grid-template-columns:1fr 2.4fr;gap:4px 24px;background:#143A3B;color:#fff;border-radius:10px;padding:12px 16px}
+  #report .statement .l,#report .statement .s,#report .figure .v small{color:#CFE0DE}
+  #report .figure .v{font-size:32px}#report .facts{grid-template-columns:repeat(4,1fr);gap:10px}#report .facts .v{font-size:16px}#report .facts .l,#report .facts .s,#report .figure .l{font-size:10.5px}
+  #report .facts.cmp{grid-template-columns:repeat(3,1fr);margin-bottom:8px}
+  #report .mix{display:flex;height:14px;gap:2px}#report .mix i{display:block;min-width:3px;border-radius:3px}
+  #report .mixkey{display:flex;justify-content:space-between;gap:8px;margin-top:6px;color:#52615F}#report .mixkey i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:5px}#report .mixkey b{color:#14211F}
+  #report .arches{height:150px}#report .arches .m,#report .arches .m b{font-size:10px}#report .arches .m .sky{width:30px}#report .key{margin-top:4px;font-size:10px}
+  #report table{font-size:11px}#report th,#report td{padding:4px 8px;position:static}#report th:first-child,#report td:first-child{padding-inline-start:8px}
+  #report .rfoot{margin-top:10px;padding-top:6px;border-top:1px solid #E2E7E7;color:#52615F;font-size:10px}
+  #report section{break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -606,17 +651,19 @@ function arches(rows) {
     <span>${MONTHS[x.month-1]}</span><span class="num">${x.target_n && x.issued_n != null ? ratio(x.issued_n / x.target_n) : "&nbsp;"}</span></div>`).join("")}</div>
     <div class="key"><span><i class="ko"></i>المستهدف</span><span><i class="ki"></i>المحقق</span>${rows.some(x => x.source === "t24") ? `<span><i style="background:repeating-linear-gradient(135deg,var(--ink) 0 3px,var(--ink-2) 3px 5px)"></i>الشهر الحالي، لسه ما خلصش</span>` : ""}</div>`;
 }
+const sameJulAug = rows => { const [a, b] = [7, 8].map(k => rows.find(x => x.month === k)); return !!(a && b && a.issued_n && a.issued_n === b.issued_n && a.issued_v === b.issued_v); };
 /* the last finished month against the one before it, and the year so far against its target */
 function compareMonths(rows) {
   const done = rows.filter(x => x.source !== "t24" && x.issued_n != null);
   if (done.length < 2) return "";
   const [a, b] = done.slice(-2), ch = a.issued_n ? (b.issued_n - a.issued_n) / a.issued_n * 100 : null;
-  const ytd = rows.reduce((s, x) => s + (x.issued_n || 0), 0), tgt = rows.reduce((s, x) => s + (x.issued_n != null && x.target_n ? x.target_n : 0), 0);
+  // finished months only: the running month's full target against part of its sales would look like a miss
+  const ytd = done.reduce((s, x) => s + (x.issued_n || 0), 0), tgt = done.reduce((s, x) => s + (x.target_n || 0), 0);
   const arrow = ch == null ? "" : ch >= 0 ? `<span style="color:var(--ok)">${svg(ICON.up)}</span>` : `<span style="color:var(--bad)">${svg(ICON.down)}</span>`;
   return `<div class="facts cmp">
     <div><div class="l">${MONTHS[b.month - 1]}</div><div class="v">${fmtInt(b.issued_n)}</div><div class="s">${b.target_n ? `من مستهدف ${fmtInt(b.target_n)} (${ratio(b.issued_n / b.target_n)})` : "مفيش مستهدف"}</div></div>
     <div><div class="l">التغيير عن ${MONTHS[a.month - 1]}</div><div class="v row" style="gap:4px">${arrow}${ch == null ? "—" : fmtPct(Math.abs(ch))}</div><div class="s">${MONTHS[a.month - 1]}: ${fmtInt(a.issued_n)}</div></div>
-    <div><div class="l">من أول السنة</div><div class="v">${fmtInt(ytd)}</div><div class="s">${tgt ? `من مستهدف ${fmtInt(tgt)} (${ratio(ytd / tgt)})` : "&nbsp;"}</div></div></div>`;
+    <div><div class="l">من ${MONTHS[done[0].month - 1]} لـ${MONTHS[b.month - 1]}</div><div class="v">${fmtInt(ytd)}</div><div class="s">${tgt ? `من مستهدف ${fmtInt(tgt)} (${ratio(ytd / tgt)})` : "&nbsp;"}</div></div></div>`;
 }
 const heat = v => v == null ? "—" : `<span class="heat"><i style="--w:${Math.min(v * 2, 100)}%;--c:var(--${v >= 30 ? "t3" : v >= 15 ? "t2" : v > 0 ? "t1" : "t0"})"></i>${fmtPct(v)}</span>`;
 
@@ -689,15 +736,68 @@ function drawTable(el, cols, rows, {search = "", filter = null, initialSort = nu
   return {search(v) { q = v; draw(); }, redraw: () => draw(), setRows(r) { rows = r; draw(true); }};
 }
 
+/* ---------- the overview for a meeting: full screen, or one printed page ---------- */
+const mixBar = (d, good) => `<div class="mix" aria-hidden="true"><i style="flex:${good};background:#B9CFCD"></i>${d.buckets.map((b, i) => `<i style="flex:${b.outstanding};background:${["#E3A92B", "#DC6A1E", "#BE2D1D", "#8E2020"][i]}"></i>`).join("")}</div>
+  <div class="mixkey"><span><i style="background:#B9CFCD"></i>منتظم <b class="num">${fmtMoney(good)}</b></span>${d.buckets.map((b, i) => `<span><i style="background:${["#E3A92B", "#DC6A1E", "#BE2D1D", "#8E2020"][i]}"></i>${BUCKET[b.key]} <b class="num">${fmtMoney(b.outstanding)}</b></span>`).join("")}</div>`;
+const worstBranches = (d, n) => d.branches.filter(b => b.overdue > 0).sort((a, b) => b.overdue - a.overdue).slice(0, n);
+
+function present(d) {
+  const t = d.totals, big = fmtMoney(t.portfolio).split(" "), good = Math.max(t.portfolio - d.buckets.reduce((s, b) => s + b.outstanding, 0), 0);
+  const worst = worstBranches(d, 7), trio = xs => `<div class="trio">${xs.map(([l, v]) => `<div><div class="l">${l}</div><div class="v num">${v}</div></div>`).join("")}</div>`;
+  const done = d.months.filter(x => x.source !== "t24" && x.issued_n != null), last = done.at(-1), sum = (xs, k) => xs.reduce((s, x) => s + (x[k] || 0), 0);
+  const slides = [
+    ["المحفظة", `<div><h1>رصيد المحفظة</h1><div class="huge num">${esc(big[0])}<small>${esc(big[1] || "")} ج.م</small></div></div>${mixBar(d, good)}${trio([["العملاء", fmtInt(t.customers)], ["مسؤولو التمويل", fmtInt(t.officers)], ["الفروع", fmtInt(d.branches.filter(b => b.portfolio > 0).length)]])}`],
+    ["جودة المحفظة", `<div><h1>PAR 30</h1><div class="huge">${fmtPct(t.par30)}</div></div>${trio([["PAR 90", fmtPct(t.par90)], ["عملاء متأخرون", fmtInt(t.lateCustomers)], ["متأخرات مستحقة (ج.م)", fmtMoney(t.overdue)]])}`],
+    ["الإصدارات", `<h1>عدد التمويلات مقابل المستهدف</h1>${arches(d.months)}${last ? trio([[MONTHS[last.month - 1], fmtInt(last.issued_n)], ["تحقيق الشهر", last.target_n ? ratio(last.issued_n / last.target_n) : "—"], ["تحقيق السنة", sum(done, "target_n") ? ratio(sum(done, "issued_n") / sum(done, "target_n")) : "—"]]) : ""}`],
+    ["الفروع", `<h1>أعلى الفروع في المتأخرات</h1><div class="league">${worst.map(b => `<div><span>${esc(b.name)}</span><span class="bar"><span style="width:${(b.overdue / (worst[0].overdue || 1) * 100).toFixed(1)}%"></span></span><span class="num">${fmtMoney(b.overdue)}</span></div>`).join("")}</div>`],
+  ];
+  const dl = dialog(`<header><img class="logo" src="${$("#logoData").href}" alt="" width="40" height="40"><b>Microfinance 365</b><span class="when num">بيانات <span class="ltr">${esc(d.meta.asOf)}</span></span><button class="btn small" data-close>إنهاء العرض</button></header><div class="slide" aria-live="polite"></div>
+    <footer><button class="btn" data-prev>السابق</button><span class="dots" aria-hidden="true">${slides.map(() => "<i></i>").join("")}</span><button class="btn" data-next>التالي</button></footer>`, "show");
+  let at = 0;
+  const show = i => {
+    at = Math.max(0, Math.min(i, slides.length - 1));
+    const el = document.createElement("div"); el.className = "slide"; el.setAttribute("aria-live", "polite"); el.setAttribute("aria-label", `${slides[at][0]}، ${at + 1} من ${slides.length}`); el.innerHTML = slides[at][1];
+    $(".slide", dl).replaceWith(el);
+    dl.querySelectorAll(".dots i").forEach((x, k) => x.classList.toggle("on", k === at));
+    $("[data-prev]", dl).disabled = !at; $("[data-next]", dl).disabled = at === slides.length - 1;
+  };
+  $("[data-prev]", dl).onclick = () => show(at - 1); $("[data-next]", dl).onclick = () => show(at + 1);
+  // the page reads right to left: the left arrow goes on
+  dl.addEventListener("keydown", e => { if (["ArrowLeft", "PageDown"].includes(e.key)) show(at + 1); else if (["ArrowRight", "PageUp"].includes(e.key)) show(at - 1); else return; e.preventDefault(); });
+  const out = () => { if (!document.fullscreenElement && dl.open) dl.close(); };
+  dl.addEventListener("close", () => { document.removeEventListener("fullscreenchange", out); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); });
+  show(0); $("[data-next]", dl).focus();
+  dl.requestFullscreen?.().then(() => document.addEventListener("fullscreenchange", out)).catch(() => {});   // no full screen here: it still fills the window
+}
+
+function report(d) {
+  const t = d.totals, big = fmtMoney(t.portfolio).split(" "), good = Math.max(t.portfolio - d.buckets.reduce((s, b) => s + b.outstanding, 0), 0);
+  const el = document.createElement("div"); el.id = "report";
+  el.innerHTML = `<div class="rhead"><img src="${$("#logoData").href}" alt="" width="44" height="44" style="border-radius:10px"><div><h1>تقرير محفظة التمويل متناهي الصغر</h1>Microfinance 365</div><div class="when">بيانات T24 حتى <span class="ltr num">${esc(d.meta.asOf)}</span><br>اتطبع يوم <span class="ltr num">${new Date().toLocaleDateString("en-CA")}</span></div></div>
+    <section class="statement"><div class="figure"><div class="l">رصيد المحفظة</div><div class="v">${esc(big[0])}<small>${esc(big[1] || "")} ج.م</small></div></div>
+      <div class="facts"><div><div class="l">PAR30</div><div class="v">${fmtPct(t.par30)}</div><div class="s">PAR90 ${fmtPct(t.par90)}</div></div><div><div class="l">عملاء متأخرون</div><div class="v">${fmtInt(t.lateCustomers)}</div><div class="s">من ${fmtInt(t.customers)}</div></div>
+        <div><div class="l">متأخرات مستحقة</div><div class="v">${fmtMoney(t.overdue)}</div><div class="s">ج.م</div></div><div><div class="l">محتاجون دعم</div><div class="v">${fmtInt(d.officers.filter(o => o.needsSupport.length).length)}</div><div class="s">من ${fmtInt(t.officers)} مسؤول</div></div></div></section>
+    <section><h2>المحفظة حسب أيام التأخير</h2>${mixBar(d, good)}</section>
+    <section><h2>الإصدارات مقابل المستهدف (عدد التمويلات)</h2>${compareMonths(d.months)}${arches(d.months)}</section>
+    <section><h2>أعلى الفروع في المتأخرات</h2><table><thead><tr><th>الفرع</th><th>المسؤولون</th><th>المحفظة</th><th>PAR30</th><th>العملاء المتأخرون</th><th>المتأخرات</th></tr></thead><tbody>${worstBranches(d, 10).map(b => `<tr><td>${esc(b.name)}</td><td class="n">${fmtInt(b.officers)}</td><td class="n">${fmtMoney(b.portfolio)}</td><td class="n">${fmtPct(b.par30)}</td><td class="n">${fmtInt(b.late)}</td><td class="n">${fmtMoney(b.overdue)}</td></tr>`).join("")}</tbody></table></section>
+    <div class="rfoot">PAR30 = رصيد القروض المتأخرة أكتر من 30 يوم ÷ رصيد المحفظة. المبالغ بالجنيه المصري.</div>`;
+  const title = document.title;
+  document.body.append(el); document.body.classList.add("reporting"); document.documentElement.dataset.theme = "light";
+  document.title = "تقرير المحفظة " + d.meta.asOf;      // the name the PDF is saved under
+  addEventListener("afterprint", () => { el.remove(); document.body.classList.remove("reporting"); document.title = title; paint(); }, {once: true});
+  const img = $("img", el), go = () => setTimeout(() => print(), 60);
+  img.complete ? go() : img.onload = img.onerror = go;
+}
+
 /* ---------- overview ---------- */
 async function overview(main) {
   const d = await api("/overview");
   const t = d.totals, m = d.meta, needs = d.officers.filter(o => o.needsSupport.length);
   $("#dataStamp").innerHTML = `بيانات T24 حتى <span class="ltr num">${esc(m.asOf)}</span>`;
   const lateSum = d.buckets.reduce((s, b) => s + b.outstanding, 0), good = Math.max(t.portfolio - lateSum, 0), late = t.portfolio ? lateSum / t.portfolio * 100 : 0;
-  const big = fmtMoney(t.portfolio).split(" "), worst = [...d.branches].sort((a, b) => b.overdue - a.overdue).slice(0, 7);
+  const big = fmtMoney(t.portfolio).split(" "), worst = worstBranches(d, 7);
   main.innerHTML = `
-  <header class="page"><div><h1>محفظة التمويل متناهي الصغر</h1></div><div class="muted num">آخر تحديث <span class="ltr">${esc((m.builtAt||"").slice(0,16).replace("T"," "))}</span></div></header>
+  <header class="page"><div><h1>محفظة التمويل متناهي الصغر</h1><div class="muted num">آخر تحديث <span class="ltr">${esc((m.builtAt||"").slice(0,16).replace("T"," "))}</span></div></div><div class="row"><button class="btn ghost" id="pdfBtn" type="button">تقرير PDF</button><button class="btn ghost" id="showBtn" type="button">وضع العرض</button></div></header>
   <div id="sec"></div>
   <section class="card" aria-label="المحفظة وجودتها">
     <div class="statement"><div class="figure"><div class="l">رصيد المحفظة</div><div class="v">${esc(big[0])}<small>${esc(big[1] || "")} ج.م</small></div></div>
@@ -712,9 +812,9 @@ async function overview(main) {
         ${d.buckets.map(b => `<div><dt><i style="background:var(--${b.key})"></i>${BUCKET[b.key]}</dt><dd>${fmtMoney(b.outstanding)}<small>${fmtInt(b.loans)} قرض، ${fmtPct(b.outstanding / (t.portfolio || 1) * 100)}</small></dd></div>`).join("")}</dl>
       ${m.dpdMode === "with" ? '<p class="muted" style="margin:14px 0 0;font-size:13px">أيام التأخير محسوبة شاملة الغرامات.</p>' : ""}</div></section>
   <div class="grid wide-side">
-    <section class="card"><h2>الإصدارات مقابل المستهدف (عدد التمويلات)</h2>${compareMonths(d.months)}${arches(d.months)}
-      <p class="muted" style="font-size:13px;margin:10px 0 0">أرقام يوليو وأغسطس متطابقة في ملف المتابعة الأصلي، فراجعها قبل ما تعتمد عليها.</p></section>
-    <section class="card"><h2>أعلى الفروع في المتأخرات</h2><div class="rank">${worst.map(b => `<button data-b="${esc(b.name)}"><span class="nm">${esc(b.name)}</span><span class="num">${fmtMoney(b.overdue)}</span><span class="track"><i style="width:${(b.overdue / (worst[0].overdue || 1) * 100).toFixed(1)}%"></i></span></button>`).join("")}</div></section>
+    <section class="card"><h2>الإصدارات مقابل المستهدف (عدد التمويلات)</h2>${compareMonths(d.months)}${arches(d.months)}${sameJulAug(d.months) ? `
+      <p class="muted" style="font-size:13px;margin:10px 0 0">أرقام يوليو وأغسطس متطابقة في ملف المتابعة الأصلي، فراجعها قبل ما تعتمد عليها.</p>` : ""}</section>
+    <section class="card"><h2>أعلى الفروع في المتأخرات</h2><div class="rank">${worst.map(b => `<button data-b="${esc(b.name)}"><span class="nm">${esc(b.name)}</span><span class="num">${fmtMoney(b.overdue)}</span><span class="meter"><i style="width:${(b.overdue / (worst[0].overdue || 1) * 100).toFixed(1)}%"></i></span></button>`).join("")}</div></section>
   </div>
   <section class="card" id="lists"><div class="toolbar"><div class="seg" role="tablist" aria-label="عرض"><button role="tab" data-s="o">المسؤولون</button><button role="tab" data-s="b">الفروع</button></div>
       <input type="text" id="oq" aria-label="بحث في القائمة">
@@ -722,6 +822,7 @@ async function overview(main) {
       <select id="om" aria-label="المدير"><option value="">كل المديرين</option>${[...new Set(d.officers.map(o => o.managerName).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ar")).map(m => `<option>${esc(m)}</option>`).join("")}</select>
       <label class="row"><input type="checkbox" id="onlyNeeds"> محتاجين دعم بس</label><button class="btn quiet small hidden" id="oclear" type="button">مسح التصفية</button></span></div><div id="otab"></div></section>`;
   securityBanner($("#sec"));
+  $("#showBtn").onclick = () => present(d); $("#pdfBtn").onclick = () => report(d);
   let only = false, br = "", mg = "", tb = null;
   const sync = () => { $("#ob").value = br; $("#om").value = mg; $("#onlyNeeds").checked = only; $("#oclear").classList.toggle("hidden", !br && !mg && !only); };
   const pick = (s, branchName = "") => {
