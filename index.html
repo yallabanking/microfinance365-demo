@@ -86,8 +86,9 @@
 
   /* follow-up officer: beside the chain, watching it */
   .follow{padding:24px}
-  .follow .enter{margin-top:12px;border:1px dashed #D9B9A8}
-  .follow .dot{border-style:dashed}
+  .follow h2{margin-bottom:14px}
+  .follow .rungs::before{background:none;border-inline-start:2px dashed #D9B9A8;width:0}
+  .follow li + li .dot{border-style:dashed}
 
   footer{max-width:1040px;margin:0 auto;padding:8px 24px 36px;color:var(--muted);font-size:14.5px;text-align:center}
   footer b{color:var(--ink);font-weight:600}
@@ -133,7 +134,7 @@
 
 <main>
   <section class="panel chain" aria-labelledby="t-app">
-    <h2 id="t-app">التطبيق، حسب التسلسل الوظيفي</h2>
+    <h2 id="t-app">التسلسل الوظيفي</h2>
     <ul class="rungs">
       <li><a class="enter" href="app/?as=900001"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span>
         <span class="who"><b>مدير القطاع</b><span>أحمد سماحة · <span class="num">900001</span></span></span><span class="go"><span class="t">دخول</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a></li>
@@ -156,9 +157,15 @@
     </section>
 
     <section class="panel follow" aria-labelledby="t-follow">
-      <h2 id="t-follow">متابعة المسؤولين الأوائل</h2>
-      <a class="enter" href="app/?as=900030"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.1 12.3a1 1 0 0 1 0-.6 10.8 10.8 0 0 1 19.8 0 1 1 0 0 1 0 .6 10.8 10.8 0 0 1-19.8 0"/><circle cx="12" cy="12" r="3"/></svg></span>
-        <span class="who"><b>مسؤول المتابعة</b><span>أحمد محمود · <span class="num">900030</span></span></span><span class="go"><span class="t">دخول</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a>
+      <h2 id="t-follow">قسم المتابعة</h2>
+      <ul class="rungs">
+      <li><a class="enter" href="app/?as=900031"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></span>
+        <span class="who"><b>مدير قسم المتابعة</b><span>أحمد محمود · <span class="num">900031</span></span></span><span class="go"><span class="t">دخول</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a></li>
+      <li><a class="enter" href="app/?as=900030"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.1 12.3a1 1 0 0 1 0-.6 10.8 10.8 0 0 1 19.8 0 1 1 0 0 1 0 .6 10.8 10.8 0 0 1-19.8 0"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <span class="who"><b>مسؤول المتابعة</b><span>أحمد قطب · <span class="num">900030</span></span></span><span class="go"><span class="t">دخول</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a></li>
+      <li><a class="enter" href="app/?as=900032"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.1 12.3a1 1 0 0 1 0-.6 10.8 10.8 0 0 1 19.8 0 1 1 0 0 1 0 .6 10.8 10.8 0 0 1-19.8 0"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <span class="who"><b>مسؤول المتابعة</b><span>وائل رشدي · <span class="num">900032</span></span></span><span class="go"><span class="t">دخول</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a></li>
+      </ul>
     </section>
   </div>
 </main>
