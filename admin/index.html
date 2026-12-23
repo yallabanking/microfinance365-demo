@@ -131,7 +131,7 @@ h3{font-size:15px;font-weight:600}
 .rank .meter i{display:block;height:100%;background:var(--t3);border-radius:3px}
 .seg{display:inline-flex;background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:3px}
 .seg button{border:0;background:transparent;min-height:36px;padding:0 16px;border-radius:7px;cursor:pointer;color:var(--muted);font-weight:500}
-.seg button[aria-selected=true]{background:var(--card);color:var(--text);font-weight:600;box-shadow:0 1px 2px rgba(10,30,30,.16)}
+.seg button[aria-selected=true],.seg button[aria-checked=true]{background:var(--card);color:var(--text);font-weight:600;box-shadow:0 1px 2px rgba(10,30,30,.16)}
 
 /* controls */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:var(--r-s);padding:0 18px;font-weight:600;cursor:pointer;min-height:42px;background:var(--brand);color:var(--on-brand);transition:background var(--t-fast),border-color var(--t-fast)}
@@ -192,6 +192,24 @@ tr[data-open]{cursor:pointer}
 .clip{display:block;max-width:170px;overflow:hidden;text-overflow:ellipsis;text-align:right}
 dialog:focus{outline:none}
 
+/* late loans as parts of the portfolio, counted like PAR */
+.bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 6px}
+.bands>div{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:12px 14px}
+.bands .d{font-weight:600}.bands .p{font-size:26px;font-weight:600;line-height:1.5}.bands small{display:block;font-size:13px;opacity:.85}
+@media (max-width:720px){.bands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* files of a message */
+.files{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:4px 0;white-space:normal}
+.files button{font:inherit;color:inherit;cursor:pointer;border:1px solid color-mix(in srgb,currentColor 25%,transparent);background:color-mix(in srgb,currentColor 8%,transparent);border-radius:10px}
+.files button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.files .pic{width:132px;height:132px;padding:0;overflow:hidden}.files .pic:only-child{width:240px;height:200px}
+.files .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.files .doc{display:flex;align-items:center;gap:10px;padding:9px 12px;text-align:start;max-width:100%;min-height:44px}
+.files .doc b{display:block;font-size:14px;overflow-wrap:anywhere}.files .doc span span{font-size:12px;opacity:.8}
+.pend{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0}.pend:empty{display:none}
+.pend>span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;font-size:13px;max-width:260px}
+.pend bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pend button{border:0;background:none;color:inherit;cursor:pointer;font-size:18px;line-height:1;min-width:28px;min-height:28px}
+dialog.pic{width:auto;max-width:96vw;max-height:96vh;padding:12px}dialog.pic img{display:block;max-width:90vw;max-height:80vh;object-fit:contain;margin:0 auto 12px}
 /* dialogs */
 dialog{border:0;border-radius:var(--r);padding:24px;width:min(640px,94vw);max-height:90vh;box-shadow:var(--lift);background:var(--card);color:var(--text);animation:pop var(--t-mid) var(--ease)}
 dialog::backdrop{background:var(--veil);animation:fade var(--t-fast)}
@@ -235,6 +253,7 @@ td input.cell.dirty{border-color:var(--brand);background:var(--card);box-shadow:
 .okmsg{background:var(--ok-soft);color:var(--ok);border-radius:var(--r-s);padding:10px 14px;font-weight:500}
 .hbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:10px 14px;border-radius:var(--r-s);font-weight:500}
 .hbar.warn{background:var(--warn-soft);color:var(--warn)} .hbar.bad{background:var(--bad-soft);color:var(--bad)}
+.links form>*,.links form [data-for]>*{margin-block:12px} .links details summary{cursor:pointer;min-height:36px;align-content:center;font-weight:500}
 .health .hprob{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
 .health .hprob li{padding:8px 12px;border-radius:var(--r-s);font-weight:500}
 .health .hprob .warn{background:var(--warn-soft);color:var(--warn)} .health .hprob .bad{background:var(--bad-soft);color:var(--bad)}
@@ -544,6 +563,7 @@ const ICON = {
   phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
   video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>',
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  clip: '<path d="m21 11-9 9a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"/>',
   send: '<path d="M20 4 3 11l7 2 2 7z"/><path d="m10 13 4-4"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   theme: '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>', exit: '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M4 12h11M8 8l-4 4 4 4"/>',
@@ -559,8 +579,10 @@ ICON.evaluation = '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>';
 ICON.notifications = ICON.bell;
 ICON.grant = '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>';
 ICON.plus = '<path d="M12 5v14M5 12h14"/>'; ICON.minus = '<path d="M5 12h14"/>';
-const GROUPS = [["المتابعة", ["overview","grant","tracking","disbursements","chats","peerchats","contacts","visits"]], ["الموظفون", ["users","targets","figures","evaluation"]], ["التطبيق", ["content","notifications","settings"]], ["النظام", ["data","system"]]];
-const TITLE = {overview:"نظرة عامة", targets:"مستهدفات الشهور", figures:"تعديل الأرقام", users:"المستخدمون", content:"محتوى التطبيق", settings:"الإعدادات والميزات", contacts:"التواصل والوعود", visits:"التسويق الميداني", tracking:"التتبع المباشر", disbursements:"طلب صرف عميل", evaluation:"معايير التقييم", notifications:"الإشعارات", grant:"جودة المنح", chats:"المحادثات", peerchats:"محادثات الموظفين", data:"البيانات والرفع", system:"السجل والنسخ"};
+ICON.links = '<path d="M9.500 14.500 14.500 9.500M8 11l-2.500 2.500a3.500 3.500 0 0 0 5 5L13 16M16 13l2.500-2.500a3.500 3.500 0 0 0-5-5L11 8"/>';
+ICON.adminapp = '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="m9.500 11.500 2 2 3.500-4M11 18.5h2"/>';
+const GROUPS = [["المتابعة", ["overview","grant","tracking","disbursements","chats","peerchats","contacts","visits"]], ["الموظفون", ["users","targets","figures","evaluation"]], ["التطبيق", ["content","notifications","settings"]], ["النظام", ["data","links","adminapp","system"]]];
+const TITLE = {overview:"نظرة عامة", targets:"مستهدفات الشهور", figures:"تعديل الأرقام", users:"المستخدمون", content:"محتوى التطبيق", settings:"الإعدادات والميزات", contacts:"التواصل والوعود", visits:"التسويق الميداني", tracking:"التتبع المباشر", disbursements:"طلب صرف عميل", evaluation:"معايير التقييم", notifications:"الإشعارات", grant:"جودة المنح", chats:"المحادثات", peerchats:"محادثات الموظفين", data:"البيانات والرفع", links:"الربط والسيرفر", adminapp:"تطبيق الأدمن", system:"السجل والنسخ"};
 const PAGES = Object.entries(TITLE);
 let current = TITLE[location.hash.slice(1)] ? location.hash.slice(1) : "overview";
 function renderNav() {
@@ -595,7 +617,7 @@ async function render() {
   $("#main").replaceChildren(main);
   healthBar();
   main.innerHTML = '<div class="skel" role="status" aria-label="جارٍ التحميل"><i style="height:34px;width:240px"></i><i style="height:210px"></i><i style="height:320px"></i></div>';
-  try { await ({overview, targets: targetsPage, figures, data: dataPage, users, content: contentPage, settings: settingsPage, contacts, visits: visitsPage, tracking: trackingPage, disbursements: disbPage, evaluation: evalPage, notifications: notifyPage, grant: grantPage, chats: chatsPage, peerchats: peerChatsPage, system: systemPage})[current](main); }
+  try { await ({overview, targets: targetsPage, figures, data: dataPage, users, content: contentPage, settings: settingsPage, contacts, visits: visitsPage, tracking: trackingPage, disbursements: disbPage, evaluation: evalPage, notifications: notifyPage, grant: grantPage, chats: chatsPage, peerchats: peerChatsPage, links: linksPage, adminapp: adminAppPage, system: systemPage})[current](main); }
   catch (e) { if (id === renderId) { main.innerHTML = `<div class="err" role="alert">الصفحة ما اتحمّلتش: ${esc(e.message)}</div><p><button class="btn ghost">حاول تاني</button></p>`; $("button", main).onclick = render; } }
 }
 
@@ -739,6 +761,11 @@ function drawTable(el, cols, rows, {search = "", filter = null, initialSort = nu
 /* ---------- the overview for a meeting: full screen, or one printed page ---------- */
 const mixBar = (d, good) => `<div class="mix" aria-hidden="true"><i style="flex:${good};background:#B9CFCD"></i>${d.buckets.map((b, i) => `<i style="flex:${b.outstanding};background:${["#E3A92B", "#DC6A1E", "#BE2D1D", "#8E2020"][i]}"></i>`).join("")}</div>
   <div class="mixkey"><span><i style="background:#B9CFCD"></i>منتظم <b class="num">${fmtMoney(good)}</b></span>${d.buckets.map((b, i) => `<span><i style="background:${["#E3A92B", "#DC6A1E", "#BE2D1D", "#8E2020"][i]}"></i>${BUCKET[b.key]} <b class="num">${fmtMoney(b.outstanding)}</b></span>`).join("")}</div>`;
+// +1, +30, +60, +90: each holds the later ones too, like PAR; the percentage is of the whole portfolio
+const lateBands = d => ["t1", "t2", "t3", "t4"].map((k, i) => { const own = d.buckets.filter(b => b.key >= k), sum = f => own.reduce((s, b) => s + b[f], 0);
+  return {key: k, days: [1, 30, 60, 90][i], loans: sum("loans"), balance: sum("outstanding"), pct: d.totals.portfolio ? sum("outstanding") / d.totals.portfolio * 100 : null}; });
+const bandsHtml = d => `<div class="bands">${lateBands(d).map(b => `<div style="--c:var(--${b.key})"><div class="d ltr" style="text-align:start">+${b.days}</div><div class="p num">${fmtPct(b.pct)}</div><small class="num">${fmtMoney(b.balance)} ج.م</small><small class="num">${fmtInt(b.loans)} قرض</small></div>`).join("")}</div>
+  <p class="muted" style="font-size:13px;margin:0 0 18px">نسبة رصيد القروض المتأخرة من المحفظة كلها. متراكمة زي PAR: +30 فيها كمان اللي فوق 60 و90.</p>`;
 const worstBranches = (d, n) => d.branches.filter(b => b.overdue > 0).sort((a, b) => b.overdue - a.overdue).slice(0, n);
 
 function present(d) {
@@ -777,6 +804,7 @@ function report(d) {
     <section class="statement"><div class="figure"><div class="l">رصيد المحفظة</div><div class="v">${esc(big[0])}<small>${esc(big[1] || "")} ج.م</small></div></div>
       <div class="facts"><div><div class="l">PAR30</div><div class="v">${fmtPct(t.par30)}</div><div class="s">PAR90 ${fmtPct(t.par90)}</div></div><div><div class="l">عملاء متأخرون</div><div class="v">${fmtInt(t.lateCustomers)}</div><div class="s">من ${fmtInt(t.customers)}</div></div>
         <div><div class="l">متأخرات مستحقة</div><div class="v">${fmtMoney(t.overdue)}</div><div class="s">ج.م</div></div><div><div class="l">محتاجون دعم</div><div class="v">${fmtInt(d.officers.filter(o => o.needsSupport.length).length)}</div><div class="s">من ${fmtInt(t.officers)} مسؤول</div></div></div></section>
+    <section><h2>المتأخرات من المحفظة</h2>${bandsHtml(d)}</section>
     <section><h2>المحفظة حسب أيام التأخير</h2>${mixBar(d, good)}</section>
     <section><h2>الإصدارات مقابل المستهدف (عدد التمويلات)</h2>${compareMonths(d.months)}${arches(d.months)}</section>
     <section><h2>أعلى الفروع في المتأخرات</h2><table><thead><tr><th>الفرع</th><th>المسؤولون</th><th>المحفظة</th><th>PAR30</th><th>العملاء المتأخرون</th><th>المتأخرات</th></tr></thead><tbody>${worstBranches(d, 10).map(b => `<tr><td>${esc(b.name)}</td><td class="n">${fmtInt(b.officers)}</td><td class="n">${fmtMoney(b.portfolio)}</td><td class="n">${fmtPct(b.par30)}</td><td class="n">${fmtInt(b.late)}</td><td class="n">${fmtMoney(b.overdue)}</td></tr>`).join("")}</tbody></table></section>
@@ -805,6 +833,7 @@ async function overview(main) {
         <div><div class="l">عملاء متأخرون</div><div class="v">${fmtInt(t.lateCustomers)}</div><div class="s">من ${fmtInt(t.customers)}</div></div>
         <div><div class="l">متأخرات مستحقة</div><div class="v">${fmtMoney(t.overdue)}</div><div class="s">ج.م</div></div>
         <div><div class="l">مسؤولون محتاجون دعم</div><div class="v">${fmtInt(needs.length)}</div><div class="s">من ${fmtInt(t.officers)}</div></div></div></div>
+    <h2 style="margin:20px 0 10px">المتأخرات من المحفظة</h2>${bandsHtml(d)}
     <div class="lens"><div class="whole" aria-hidden="true"><i style="flex:${good};background:var(--t0)"></i><i style="flex:${lateSum};background:var(--t2)"></i></div>
       <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1H${late.toFixed(2)}L100 9.5V10H0z" fill="var(--t2)" opacity=".13"/></svg>
       <div class="late" aria-hidden="true">${d.buckets.map(b => `<i style="flex:${b.outstanding};background:var(--${b.key})"></i>`).join("")}</div>
@@ -1385,7 +1414,7 @@ async function contentPage(main) {
     <div class="grid" style="grid-template-columns:1fr 290px"><section class="card"><h2>النصوص</h2><div class="form">${Object.entries(d.labels).map(([k, l]) => `<label class="field">${esc(l.label)}<input type="text" data-t="${k}" maxlength="${l.max}" value="${esc(d.texts[k])}" placeholder="${esc(l.default)}"></label>`).join("")}</div></section>
     <section class="card"><h2>اللون والشكل</h2><div class="row"><input type="color" class="swatch" id="cc" value="${d.brandColor}" aria-label="لون التطبيق"><input type="text" id="cch" dir="ltr" value="${d.brandColor}" style="width:110px" aria-label="كود اللون"></div><div style="height:12px"></div><div class="phone" id="cp" aria-hidden="true"></div></section></div>
     <div class="grid two"><section class="card"><h2>التبويبات: الاسم والترتيب</h2><div id="ct"></div></section><section class="card"><h2>نتائج المكالمات</h2><div id="cr2"></div><button class="btn ghost small" id="cradd">إضافة نتيجة</button><p class="muted" style="font-size:13px">النتيجة تتوقف ولا تتمسح، لأن السجل القديم بيستخدمها.</p></section></div>
-    <section class="card"><h2>قوالب الرسائل</h2><p class="muted">كلمات بتتبدل لوحدها: <span class="ltr">{name}</span> العميل، <span class="ltr">{amount}</span> المتأخر، <span class="ltr">{days}</span> أيام التأخير، <span class="ltr">{installment}</span> القسط، <span class="ltr">{officer}</span> المسؤول.</p><div id="cm"></div><button class="btn ghost small" id="cmadd">إضافة قالب</button></section></div>
+    <section class="card"><h2>قوالب الرسائل</h2><p class="muted">كلمات بتتبدل لوحدها: <span class="ltr">{name}</span> العميل، <span class="ltr">{amount}</span> المتأخر، <span class="ltr">{days}</span> أيام التأخير، <span class="ltr">{installment}</span> القسط، <span class="ltr">{officer}</span> المسؤول، <span class="ltr">{promiseDate}</span> ميعاد وعد السداد. الأسماء بتظهر أول اسمين بس.</p><div id="cm"></div><button class="btn ghost small" id="cmadd">إضافة قالب</button></section></div>
     <section class="card rel" id="rel"><h2>تحديث التطبيق</h2><div class="skel"><i style="height:90px"></i></div></section>`;
   const q = s => $(s, main), mark = () => { dirty = true; };
   releaseCard(q("#rel"));
@@ -1394,18 +1423,18 @@ async function contentPage(main) {
   const drawTabs = () => { q("#ct").innerHTML = tabs.map((x, i) => `<div class="row" style="margin-bottom:8px"><input type="text" data-i="${i}" maxlength="14" value="${esc(x.label)}" aria-label="اسم التبويب ${i+1}" style="flex:1">
       <button class="btn ghost small" data-up="${i}" ${i < 2 ? "disabled" : ""} aria-label="لفوق">${svg(ICON.up)}</button><button class="btn ghost small" data-down="${i}" ${i === 0 || i === tabs.length-1 ? "disabled" : ""} aria-label="لتحت">${svg(ICON.down)}</button></div>`).join(""); preview(); };
   const drawResults = () => { q("#cr2").innerHTML = results.map((r, i) => `<div class="row" style="margin-bottom:8px"><input type="text" data-r="${i}" maxlength="24" value="${esc(r.label)}" aria-label="اسم النتيجة" style="flex:1"><label class="row"><input type="checkbox" data-re="${i}" ${r.enabled ? "checked" : ""}> شغالة</label></div>`).join(""); };
-  const drawTemplates = () => { q("#cm").innerHTML = templates.length ? templates.map((x, i) => `<div class="item"><div class="row"><input type="text" data-mt="${i}" maxlength="40" value="${esc(x.title)}" aria-label="عنوان القالب" style="flex:1"><select data-mc="${i}" aria-label="القناة"><option value="both" ${x.channel === "both" ? "selected" : ""}>واتساب ورسالة</option><option value="whatsapp" ${x.channel === "whatsapp" ? "selected" : ""}>واتساب</option><option value="sms" ${x.channel === "sms" ? "selected" : ""}>رسالة قصيرة</option></select><button class="btn danger small" data-md="${i}">حذف</button></div><textarea data-mb="${i}" maxlength="600" aria-label="نص القالب">${esc(x.body)}</textarea></div>`).join("") : '<div class="empty">لا توجد قوالب</div>'; };
+  const drawTemplates = () => { q("#cm").innerHTML = templates.length ? templates.map((x, i) => `<div class="item"><div class="row"><input type="text" data-mt="${i}" maxlength="40" value="${esc(x.title)}" aria-label="عنوان القالب" style="flex:1"><select data-mc="${i}" aria-label="القناة"><option value="both" ${x.channel === "both" ? "selected" : ""}>واتساب ورسالة</option><option value="whatsapp" ${x.channel === "whatsapp" ? "selected" : ""}>واتساب</option><option value="sms" ${x.channel === "sms" ? "selected" : ""}>رسالة قصيرة</option></select><select data-mw="${i}" aria-label="تظهر لمين">${[["any","لأي عميل"],["promise","عليه وعد لسه"],["missed","وعده فات"]].map(([k, l]) => `<option value="${k}" ${(x.when || "any") === k ? "selected" : ""}>${l}</option>`).join("")}</select><button class="btn danger small" data-md="${i}">حذف</button></div><textarea data-mb="${i}" maxlength="600" aria-label="نص القالب">${esc(x.body)}</textarea></div>`).join("") : '<div class="empty">لا توجد قوالب</div>'; };
   drawTabs(); drawResults(); drawTemplates();
   main.addEventListener("input", e => { const x = e.target.dataset, v = e.target.value;
     if (x.i) tabs[x.i].label = v; if (x.r) results[x.r].label = v; if (x.re) results[x.re].enabled = e.target.checked;
-    if (x.mt) templates[x.mt].title = v; if (x.mc) templates[x.mc].channel = v; if (x.mb) templates[x.mb].body = v;
+    if (x.mt) templates[x.mt].title = v; if (x.mc) templates[x.mc].channel = v; if (x.mw) templates[x.mw].when = v; if (x.mb) templates[x.mb].body = v;
     if (e.target.id === "cc") q("#cch").value = v; if (e.target.id === "cch" && /^#[0-9a-f]{6}$/i.test(v)) q("#cc").value = v; preview(); });
   main.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const x = b.dataset;
     const move = (i, j) => { [tabs[i], tabs[j]] = [tabs[j], tabs[i]]; mark(); drawTabs(); };
     if (x.up) move(+x.up, +x.up - 1); if (x.down) move(+x.down, +x.down + 1);
     if (x.md) { templates.splice(+x.md, 1); mark(); drawTemplates(); } });
   q("#cradd").onclick = () => { let n = 1; while (results.some(r => r.key === "custom" + n)) n++; results.push({key:"custom" + n, label:"نتيجة جديدة", enabled:true}); mark(); drawResults(); };
-  q("#cmadd").onclick = () => { templates.push({id:"t" + Date.now().toString(36), title:"قالب جديد", channel:"both", body:"السلام عليكم {name}، "}); mark(); drawTemplates(); };
+  q("#cmadd").onclick = () => { templates.push({id:"t" + Date.now().toString(36), title:"قالب جديد", channel:"both", when:"any", body:"السلام عليكم أ/ {name}، مع حضرتك {officer} من بنك القاهرة. "}); mark(); drawTemplates(); };
   q("#csave").onclick = async () => {
     const texts = {}; main.querySelectorAll("[data-t]").forEach(i => texts[i.dataset.t] = i.value);
     try { await api("/content", {method:"POST", body:JSON.stringify({texts, tabs, results, templates, brandColor:q("#cch").value.trim()})}); dirty = false; q("#cs").innerHTML = '<span class="pill ok">تم الحفظ</span>'; }
@@ -1448,6 +1477,117 @@ async function releaseCard(el) {
   };
   const q2 = s => $(s, el);
   paint(d);
+}
+
+/* ---------- where the phones find the server, and where T24's loans come from ---------- */
+async function linksPage(main) {
+  let d = await api("/links");
+  const when = iso => iso ? `<span class="ltr">${esc(iso.replace("T", " ").slice(0, 16))}</span>` : "—";
+  const post = (p, b) => api(p, {method:"POST", body:JSON.stringify(b)});
+  const f = (id, label, v, extra = "", hint = "") => `<label class="field">${label}<input type="text" id="${id}" value="${esc(v)}" autocomplete="off" ${extra}>${hint ? `<small class="muted">${hint}</small>` : ""}</label>`;
+  const say = (el, ok, m) => { el.innerHTML = `<div class="${ok ? "okmsg" : "err"}" role="${ok ? "status" : "alert"}">${esc(m)}</div>`; };
+  const ltr = 'dir="ltr" spellcheck="false"', G = 'style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start"';
+  const s = d.server, t = d.t24;
+  main.innerHTML = `<header class="page"><div><h1>الربط والسيرفر</h1><div class="muted">عنوان السيرفر اللي الموبايلات بتكلمه، وبيانات T24 بتيجي منين.</div></div></header>
+    <section class="card health links"><h2>العنوان الحالي</h2><div id="lnow"></div>
+      <h2 style="margin-top:22px">نقل الموبايلات لسيرفر تاني</h2>
+      <p class="muted">بعد ما تنقل نسخة من البيانات للسيرفر الجديد وتشغّله، اكتب عنوانه هنا. كل موبايل بينقل لوحده أول ما يفتح التطبيق، من غير نسخة جديدة. سيب السيرفر ده شغال لحد ما الكل ينقل. لو مسحت العنوان، الموبايلات بترجع لما الجديد يقف.</p>
+      <form id="mf" class="grid" ${G}>${f("mt", "العنوان الجديد", s.moveTo, ltr + ' placeholder="https://mf365.bank.com"')}
+        <label class="field">شهادة البنك (لو الشهادة من البنك نفسه)<textarea id="mc" rows="3" ${ltr} placeholder="-----BEGIN CERTIFICATE-----">${esc(s.ca)}</textarea></label></form>
+      <div class="row"><button class="btn ghost" id="mtest" type="button">اختبار العنوان</button><button class="btn" id="msave" type="button">حفظ</button></div><div id="mout" style="margin-top:10px"></div></section>
+    <section class="card links"><h2>التشغيل على شبكة البنك</h2><p class="muted">للسيرفر الجديد بس. وهو مقفول، كل حاجة بتفضل على Tailscale زي ما هي. لوحة التحكم عمرها ما بتظهر على العنوان ده.</p>
+      <form id="sf"><label class="row"><input type="checkbox" id="son" ${s.on ? "checked" : ""}> افتح السيرفر على شبكة تانية</label>
+      <div class="grid" ${G}>${f("sh", "عنوان الشبكة (IP)", s.host, ltr, "0.0.0.0 يعني كل الشبكات")}${f("sp", "المنفذ", s.port, ltr + ' inputmode="numeric"')}
+        ${f("sx", "عناوين البروكسي (IIS أو Nginx)", s.proxies.join(", "), ltr, "لو مفيش شهادة هنا، البروكسي بس هو اللي يقدر يتصل")}
+        ${f("sc", "ملف الشهادة", s.cert, ltr, "اختياري، لو السيرفر هيعمل HTTPS بنفسه")}${f("sk", "ملف المفتاح", s.key, ltr)}</div>
+      <button class="btn">حفظ</button></form><div id="sout" style="margin-top:10px"></div></section>
+    <section class="card links"><h2>بيانات T24</h2><div id="tnow"></div><form id="tf">
+      <div class="seg" role="radiogroup" aria-label="البيانات بتيجي منين" id="tm">${[["manual","رفع يدوي"],["folder","ملف يومي في مجلد"],["api","API"]].map(([k, l]) => `<button type="button" role="radio" data-m="${k}" aria-checked="${t.mode === k}">${l}</button>`).join("")}</div>
+      <div data-for="manual"><p class="muted">زي دلوقتي: ملف Excel من صفحة «البيانات والرفع».</p></div>
+      <div data-for="folder"><p class="muted">T24 يحط ملف <span class="ltr">.xlsx</span> أو <span class="ltr">.csv</span> كل يوم، والسيرفر ياخد أحدث واحد لوحده. جنبه ملف مراجعة بنفس الاسم وآخره <span class="ltr">.json</span>، زي: <span class="ltr">{"rows": 57000, "outstanding": 1234.5, "overdue": 67.8}</span></p>
+        <div class="grid" ${G}>${f("tfo", "المجلد", t.folder, ltr + ' placeholder="D:\\T24_Daily"')}<label class="row"><input type="checkbox" id="tct" ${t.needControl ? "checked" : ""}> لازم ملف مراجعة</label></div></div>
+      <div data-for="api"><p class="muted">السيرفر بيقرا بس، وعمره ما بيكتب في T24. العنوان وطريقة الدخول وأسماء الخانات من فريق T24.</p>
+        <div class="grid" ${G}>${f("tu", "عنوان الـ API", t.url, ltr + ' placeholder="https://..."')}
+        <label class="field">طريقة الدخول<select id="ta">${[["none","من غير"],["basic","اسم وكلمة مرور (Basic)"],["bearer","توكن ثابت (Bearer)"],["header","مفتاح في Header"],["oauth2","OAuth 2 (Client credentials)"]].map(([k, l]) => `<option value="${k}" ${t.auth === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+        <div data-auth="basic oauth2">${f("tus", "اسم المستخدم أو Client ID", t.user, ltr)}</div><div data-auth="header">${f("th", "اسم الـ Header", t.header, ltr + ' placeholder="X-Api-Key"')}</div>
+        <div data-auth="basic bearer header oauth2"><label class="field">كلمة المرور أو المفتاح<input type="password" id="ts" autocomplete="new-password" placeholder="${d.hasSecret ? "محفوظ. اكتب بس لو هتغيّره" : ""}"><small class="muted">بيتحفظ متشفّر على الجهاز ده، ومش بيظهر تاني</small></label></div>
+        <div data-auth="oauth2">${f("tt", "عنوان التوكن", t.tokenUrl, ltr)}</div><div data-auth="oauth2">${f("tsc", "Scope (اختياري)", t.scope, ltr)}</div>
+        ${f("ti", "ميعاد التحديث كل يوم", t.time, ltr + ' placeholder="06:30"')}</div>
+        <details><summary>شكل الرد والصفحات</summary><div class="grid" ${G}>${f("tr", "مكان قايمة السجلات في الرد", t.rowsPath, ltr)}${f("tto", "مكان العدد الكلي (اختياري)", t.totalPath, ltr + ' placeholder="header.total_size"')}
+          ${f("tp", "اسم خانة الصفحة", t.pageParam, ltr + ' placeholder="page"', "فاضية يعني كل السجلات في رد واحد")}<label class="field">الصفحة بتتحسب<select id="tps"><option value="page" ${t.pageStyle === "page" ? "selected" : ""}>رقم الصفحة: 1، 2، 3</option><option value="start" ${t.pageStyle === "start" ? "selected" : ""}>رقم أول سجل: 1، 501، 1001</option></select></label>
+          ${f("tz", "اسم خانة العدد في الصفحة", t.sizeParam, ltr + ' placeholder="page_size"')}${f("tn", "عدد السجلات في الصفحة", t.size, ltr + ' inputmode="numeric"')}
+          <label class="field">شهادة البنك (اختياري)<textarea id="tca" rows="2" ${ltr}>${esc(t.ca)}</textarea></label></div></details>
+        <details><summary>أسماء الخانات في الـ API</summary><p class="muted" style="font-size:13px">اكتب مكان كل خانة في السجل، زي <span class="ltr">loan.id</span>. الفاضي معناه إن اسمها في الـ API زي اسم العمود.</p><div class="grid" ${G}>${d.columns.map(c => `<label class="field"><span>${esc(c.label)} <small class="muted ltr">${esc(c.key)}</small></span><input type="text" data-col="${esc(c.key)}" value="${esc(t.map[c.key] || "")}" ${ltr}></label>`).join("")}</div></details></div>
+      <div data-for="folder api">${f("tx", "أقصى تغيير في عدد التمويلات عن آخر ملف (%)", t.maxChange, ltr + ' inputmode="numeric" style="max-width:120px"', "أكتر من كده، الملف بيترفض والبيانات القديمة بتفضل")}</div>
+      <div class="row" style="margin-top:12px"><button class="btn">حفظ</button><button class="btn ghost" type="button" id="ttest" data-for="api">اختبار الـ API</button><button class="btn ghost" type="button" id="trun" data-for="folder api">حدّث دلوقتي</button></div></form><div id="tout" style="margin-top:10px"></div></section>`;
+  const q = x => $(x, main);
+  let mode = t.mode;
+  const show = () => {
+    main.querySelectorAll("[data-for]").forEach(e => e.classList.toggle("hidden", !e.dataset.for.split(" ").includes(mode)));
+    main.querySelectorAll("[data-auth]").forEach(e => e.classList.toggle("hidden", !e.dataset.auth.split(" ").includes(q("#ta").value)));
+    main.querySelectorAll("[data-m]").forEach(b => { b.setAttribute("aria-checked", b.dataset.m === mode); });
+  };
+  const now = () => {
+    q("#lnow").innerHTML = `<dl class="hgrid"><div><dt>Tailscale</dt><dd>${d.tailscale ? `<span class="ltr">${esc(d.tailscale)}</span>` : "مقفول أو مش متصل"}</dd></div>
+      <div><dt>شبكة البنك</dt><dd>${d.publicOn ? `شغال على <span class="ltr">${esc(d.server.host)}:${d.server.port}</span>` : d.publicError ? `<span class="pill bad">${esc(d.publicError)}</span>` : "مقفول"}</dd></div>
+      <div><dt>الموبايلات بتتنقل لـ</dt><dd>${d.server.moveTo ? `<span class="ltr">${esc(d.server.moveTo)}</span>` : "مفيش نقل"}</dd></div></dl>`;
+    const x = d.feed, p = x.problem;
+    q("#tnow").innerHTML = d.t24.mode === "manual" ? "" : `${d.job.running ? '<p role="status">بيحدّث دلوقتي…</p>' : p ? `<div class="err" role="alert">آخر تحديث ما نفعش: ${esc(p.text)}. الموظفين شايفين آخر بيانات سليمة.</div>` : ""}<p class="muted">آخر تحديث تلقائي ناجح: ${when(x.lastOk)}</p>`;
+  };
+  show(); now();
+  q("#tm").onclick = e => { const b = e.target.closest("[data-m]"); if (b) { mode = b.dataset.m; show(); } };
+  q("#ta").onchange = show;
+  const busy = async (b, el, run) => { b.disabled = true; el.innerHTML = '<p class="muted" role="status">لحظة…</p>'; try { await run(); } catch (x) { say(el, false, x.message); } finally { b.disabled = false; } };
+  q("#mf").onsubmit = e => { e.preventDefault(); q("#msave").click(); };
+  q("#mtest").onclick = e => busy(e.target, q("#mout"), async () => { const r = await post("/links/check", {url:q("#mt").value, ca:q("#mc").value}); say(q("#mout"), r.ok, r.message); });
+  q("#msave").onclick = async e => {
+    const to = q("#mt").value.trim();
+    if (to && to !== d.server.moveTo && !await ask(`كل موبايل هيفتح التطبيق بعد كده هينقل لـ ${to}. البيانات الجديدة هتتسجل هناك مش هنا.`, "انقل الموبايلات", true)) return;
+    busy(e.target, q("#mout"), async () => { d = await post("/links", {server:{moveTo:to, ca:q("#mc").value}}); now(); say(q("#mout"), true, to ? "اتحفظ. الموبايلات هتنقل أول ما تفتح التطبيق" : "اتحفظ. مفيش نقل"); });
+  };
+  q("#sf").onsubmit = async e => { e.preventDefault();
+    const on = q("#son").checked;
+    if (on && !d.server.on && !await ask("بعد الحفظ، التطبيق على اللاب نفسه (127.0.0.1) هيقف، وهيشتغل من Tailscale وشبكة البنك. لوحة التحكم هتفضل على الجهاز ده بس.", "افتح الشبكة")) return;
+    busy($("button", e.target), q("#sout"), async () => { d = await post("/links", {server:{on, host:q("#sh").value, port:+q("#sp").value, proxies:q("#sx").value.split(/[،,\s]+/).filter(Boolean), cert:q("#sc").value, key:q("#sk").value}}); now(); say(q("#sout"), !d.publicError, d.publicError || "اتحفظ"); }); };
+  const form = () => ({mode, folder:q("#tfo").value.trim(), needControl:q("#tct").checked, maxChange:+q("#tx").value, url:q("#tu").value, auth:q("#ta").value, user:q("#tus").value, header:q("#th").value, tokenUrl:q("#tt").value, scope:q("#tsc").value,
+    time:q("#ti").value.trim(), rowsPath:q("#tr").value, totalPath:q("#tto").value, pageParam:q("#tp").value, pageStyle:q("#tps").value, sizeParam:q("#tz").value, size:+q("#tn").value, ca:q("#tca").value,
+    map:Object.fromEntries([...main.querySelectorAll("[data-col]")].filter(i => i.value.trim()).map(i => [i.dataset.col, i.value.trim()]))});
+  const save = async () => { d = await post("/links", {t24:form(), secret:q("#ts").value}); q("#ts").value = ""; if (d.hasSecret) q("#ts").placeholder = "محفوظ. اكتب بس لو هتغيّره"; now(); };
+  q("#tf").onsubmit = e => { e.preventDefault(); busy(e.submitter || $("button:not([type])", e.target), q("#tout"), async () => { await save(); say(q("#tout"), true, "اتحفظ"); }); };
+  const label = Object.fromEntries(d.columns.map(c => [c.key, c.label]));
+  q("#ttest").onclick = e => busy(e.target, q("#tout"), async () => { await save(); const r = await post("/links/t24/test", {});
+    q("#tout").innerHTML = `<div class="${r.missing.length ? "err" : "okmsg"}" role="status">الاتصال شغال: ${fmtInt(r.rows)} سجل في أول صفحة${r.total ? ` من ${fmtInt(r.total)}` : ""}، و${r.found.length} خانة من ${d.columns.length} فيها بيانات.${r.missing.length ? ` فاضي أو مش موجود: ${r.missing.map(c => esc(label[c])).join("، ")}.` : ""}</div>`; });
+  q("#trun").onclick = e => busy(e.target, q("#tout"), async () => { await save(); const r = await post("/links/t24/run", {}); say(q("#tout"), r.ok, r.message); d = await api("/links"); now(); });
+  const timer = setInterval(async () => { if (!main.isConnected) return clearInterval(timer); if (mode === "manual" || document.hidden) return; try { d = await api("/links"); now(); } catch {} }, 8000);
+}
+
+/* ---------- the administration's phone app: who may use it, on which phone ---------- */
+async function adminAppPage(main) {
+  const when = iso => iso ? `<span class="ltr">${esc(iso.replace("T", " ").slice(0, 16))}</span>` : "—";
+  let d = await api("/app-admins");
+  main.innerHTML = `<header class="page"><div><h1>تطبيق الأدمن</h1><div class="muted">مين يفتح لوحة التحكم من موبايله، وعلى أنهي موبايل.</div></div></header>
+    <section class="card"><h2>إضافة شخص</h2><form id="af" class="row" style="align-items:end"><label class="field" style="flex:1;min-width:220px">الاسم<input type="text" id="an" minlength="3" maxlength="60" required autocomplete="off"></label><button class="btn">إضافة وإظهار الكود</button></form>
+      <p class="muted" style="font-size:13px">بيظهر كود يتكتب في التطبيق مرة واحدة خلال 15 دقيقة، والشخص بيختار كلمة مروره بنفسه على موبايله. كل شخص له موبايل واحد، وأي كود جديد بيتسجل بيلغي الموبايل القديم.</p></section>
+    <section class="card"><h2>الأشخاص</h2><div id="ap"></div></section>
+    <section class="card"><h2>التطبيق بيعمل إيه</h2><p>الأرقام، وطلبات الصرف والرد عليها، والمحادثات، والإشعارات، والتتبع، وإيقاف حساب موظف أو إنهاء جلسته.</p>
+      <p class="muted">الإعدادات، ورفع البيانات، وكلمات المرور، ومحادثات الموظفين، والنسخ الاحتياطية من اللاب بس. وكل إجراء من التطبيق بيتسجل باسم صاحبه في «السجل والنسخ».</p></section>`;
+  const q = s => $(s, main);
+  const showCode = c => {
+    const dl = dialog(`<h2>كود ${esc(c.name)}</h2><p>افتح تطبيق الأدمن على الموبايل واكتب الكود ده:</p><p class="ltr" style="font-size:30px;font-weight:600;text-align:center;user-select:all" id="codeBox">${esc(c.code)}</p><p class="muted">صالح ${c.minutes} دقيقة ولمرة واحدة، ومش هيظهر تاني بعد القفل.</p><div class="row"><button class="btn" data-close>تمام</button></div>`, "ask");
+    dl.addEventListener("close", load);
+  };
+  const state = p => !p.active ? '<span class="pill bad">موقوف</span>' : p.locked ? '<span class="pill warn">مقفول مؤقتًا</span>' : p.online ? '<span class="pill ok">فاتح دلوقتي</span>' : p.device ? '<span class="pill ok">مسجّل</span>' : p.waiting ? '<span class="pill warn">مستني الكود</span>' : '<span class="pill">من غير موبايل</span>';
+  const tb = table(q("#ap"), [{key:"name", label:"الاسم"}, {key:"active", label:"الحالة", html:state}, {key:"device", label:"الموبايل", html:p => p.device ? `<bdi>${esc(p.device)}</bdi>` : "—"},
+    {key:"deviceAt", label:"اتسجل", html:p => when(p.deviceAt)}, {key:"lastSeen", label:"آخر دخول", html:p => when(p.lastSeen)}, {key:"notify", label:"الإشعارات", html:p => p.notify ? "شغالة" : "—"},
+    {key:"x", label:"", nosort:1, html:p => p.active ? `<button class="btn ghost small" data-act="code" data-id="${p.id}">كود جديد</button> ${p.device ? `<button class="btn ghost small" data-act="remove-device" data-id="${p.id}">إلغاء الموبايل</button>` : ""} <button class="btn ghost small danger" data-act="stop" data-id="${p.id}">إيقاف</button>` : `<button class="btn ghost small" data-act="start" data-id="${p.id}">تشغيل</button>`}], d.people, {empty:"لسه ما أضفتش حد"});
+  const load = async () => { try { d = await api("/app-admins"); tb.setRows(d.people); } catch (x) { toast(x.message); } };
+  q("#af").onsubmit = async e => { e.preventDefault(); const b = $("button", e.target); b.disabled = true;
+    try { const c = await api("/app-admins", {method:"POST", body:JSON.stringify({name:q("#an").value})}); q("#an").value = ""; showCode(c); } catch (x) { toast(x.message); } finally { b.disabled = false; } };
+  q("#ap").onclick = async e => { const b = e.target.closest("[data-act]"); if (!b) return;
+    const p = d.people.find(x => x.id === +b.dataset.id), act = b.dataset.act;
+    const say = {stop: [`${p.name} مش هيقدر يفتح التطبيق، وموبايله هيتلغي فورًا.`, "إيقاف", true], "remove-device": [`موبايل ${p.name} هيتلغي فورًا، وهيحتاج كود جديد.`, "إلغاء الموبايل", true], code: p.device ? [`أول ما الكود يتكتب على موبايل جديد، الموبايل الحالي بتاع ${p.name} هيتلغي.`, "إظهار الكود", false] : null}[act];
+    if (say && !await ask(...say)) return;
+    try { const r = await api(`/app-admins/${p.id}/${act}`, {method:"POST", body:"{}"}); if (act === "code") showCode(r); else { toast("تم"); load(); } } catch (x) { toast(x.message); } };
 }
 
 /* ---------- audit, backups, admin password ---------- */
@@ -2154,7 +2294,7 @@ function trackState(p, every, now) {
   if (!p.seen) return ["off", p.enrolled ? "ما بعتش لسه" : "لسه ما اتفعلش على موبايله"];
   if (p.state && p.state !== "ok") return [p.state === "mocked" ? "bad" : "warn", p.stateLabel];
   const age = (new Date(now) - new Date(p.seen)) / 60000;
-  return age > every * 3 + 5 ? ["warn", "مفيش إشارة " + ago(p.seen, now)] : ["ok", "شغال"];
+  return age > every * 3 + 5 ? ["warn", "مش متصل (Tailscale مقفول غالبًا)، آخر اتصال " + ago(p.seen, now)] : ["ok", "شغال"];
 }
 const stillMin = (p, now) => p.stillSince ? (new Date(now) - new Date(p.stillSince)) / 60000 : 0;
 function stillText(min) {
@@ -2234,6 +2374,36 @@ async function trackingPage(main) {
   }, 60000);
 }
 
+// ---------- files of a message ----------
+const FILE_MAX = 15 * 1024 * 1024, FILES_MOST = 10, FILE_TYPES = ".jpg,.jpeg,.png,.webp,.pdf,.docx,.xlsx,.pptx,.txt,.csv";
+const picUrls = new Map();       // id -> picture already fetched, so drawing the conversation again asks for nothing
+const sizeAr = n => `<span class="ltr">${n < 1048576 ? Math.ceil(n / 1024) + " KB" : (n / 1048576).toFixed(1) + " MB"}</span>`;
+const getFile = async id => { const r = await fetch(`/admin/api/files/${id}`, {headers: {"X-Admin-Token": token}});
+  if (!r.ok) throw new Error("الملف ما اتحمّلش"); return r.blob(); };
+const picUrl = id => { if (!picUrls.has(id)) {
+    if (picUrls.size >= 80) { const [k, u] = picUrls.entries().next().value; picUrls.delete(k); u.then(URL.revokeObjectURL, () => {}); }
+    picUrls.set(id, getFile(id).then(b => URL.createObjectURL(b)).catch(e => { picUrls.delete(id); throw e; })); }
+  return picUrls.get(id); };
+const saveUrl = (u, name) => { const a = document.createElement("a"); a.href = u; a.download = name; a.click(); };
+const msgBody = m => (m.files?.length ? `<div class="files">${m.files.map(f => f.kind === "image"
+    ? `<button type="button" class="pic" data-file="${f.id}" data-name="${esc(f.name)}" aria-label="افتح ${esc(f.name)}"></button>`
+    : `<button type="button" class="doc" data-file="${f.id}" data-name="${esc(f.name)}">${svg(ICON.clip)}<span><b><bdi>${esc(f.name)}</bdi></b>${sizeAr(f.size)}</span></button>`).join("")}</div>` : "")
+  + (m.files?.length && m.auto ? "" : esc(m.text));
+function fillFiles(box) {
+  for (const b of box.querySelectorAll(".files .pic")) picUrl(b.dataset.file).then(u => {
+    const img = new Image(); img.alt = ""; img.src = u; b.replaceChildren(img); }).catch(() => { b.textContent = "الصورة ما اتحمّلتش"; });
+  box.onclick = async e => {
+    const b = e.target.closest("[data-file]"); if (!b) return;
+    const {file, name} = b.dataset;
+    try {
+      if (b.classList.contains("pic")) {
+        const u = await picUrl(file), dl = dialog(`<img src="${u}" alt="${esc(name)}"><div class="row"><button class="btn" data-save>تحميل</button><button class="btn ghost" data-close>قفل</button></div>`, "pic");
+        dl.querySelector("[data-save]").onclick = () => saveUrl(u, name);
+      } else { const u = URL.createObjectURL(await getFile(file)); saveUrl(u, name); setTimeout(() => URL.revokeObjectURL(u), 60000); }
+    } catch (x) { toast(x.message); }
+  };
+}
+
 async function chatsPage(main) {
   const d = await api("/chats");
   const people = new Map(d.people.map(p => [p.oracle, p]));
@@ -2265,8 +2435,9 @@ async function chatsPage(main) {
       const head = x.at.slice(0, 10) !== day ? (day = x.at.slice(0, 10), `<div class="day">${dayLabel(x.at)}</div>`) : "";
       if (x.t === "c") return head + `<div class="callrow">${svg(ICON[x.kind === "video" ? "video" : "phone"])}${esc(x.kindLabel)} ${x.from === "admin" ? "صادرة" : "واردة"}، ${x.seconds != null ? `<span class="ltr">${dur(x.seconds)}</span>` : esc(x.endLabel || "جارية")} ${hm(x.at)}</div>`;
       const mine = x.from === "admin";
-      return head + `<div class="bubble ${mine ? "me" : "them"}">${esc(x.text)}<small>${hm(x.at)}${mine ? ticks(x) : ""}</small></div>`;
+      return head + `<div class="bubble ${mine ? "me" : "them"}">${msgBody(x)}<small>${hm(x.at)}${mine ? ticks(x) : ""}</small></div>`;
     }).join("") : `<div class="none">مفيش رسايل لسه. ابعت أول رسالة.</div>`;
+    fillFiles(box);
     if (near) box.scrollTop = box.scrollHeight;
   };
   const open = async o => {
@@ -2275,18 +2446,34 @@ async function chatsPage(main) {
     $("#cpane").innerHTML = `<div class="head"><div class="who"><b>${esc(p.name || "مسؤول")}</b><small><span class="ltr">${o}</span>${p.role === "manager" ? "، مدير" : p.manager ? "، فريق " + esc(p.manager) : ""}</small></div>
         <button class="btn ghost small" id="caud" title="مكالمة صوتية">${svg(ICON.phone)}صوت</button><button class="btn ghost small" id="cvid" title="مكالمة فيديو">${svg(ICON.video)}فيديو</button></div>
       <div class="msgs" id="cmsgs" aria-live="polite"><div class="none"><span class="spinner"></span></div></div>
-      <form id="csend"><textarea id="ctext" rows="1" maxlength="1000" placeholder="اكتب رسالة… (Enter للإرسال، Shift+Enter لسطر جديد)" aria-label="الرسالة"></textarea>
+      <div class="pend" id="cpend" aria-live="polite"></div>
+      <form id="csend"><input type="file" id="cfile" multiple accept="${FILE_TYPES}" class="hidden" aria-label="اختار ملفات"><button type="button" class="btn ghost${d.files ? "" : " hidden"}" id="cattach" title="إرفاق صورة أو ملف" aria-label="إرفاق صورة أو ملف">${svg(ICON.clip)}</button><textarea id="ctext" rows="1" maxlength="1000" placeholder="اكتب رسالة… (Enter للإرسال، Shift+Enter لسطر جديد)" aria-label="الرسالة"></textarea>
         <button class="btn" id="cbtn">${svg(ICON.send)}إرسال</button></form>`;
     $("#caud").onclick = () => Call.start(o, "audio", p.name || String(o));
     $("#cvid").onclick = () => Call.start(o, "video", p.name || String(o));
     const ta = $("#ctext");
     ta.oninput = () => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 160) + "px"; };
     ta.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("#csend").requestSubmit(); } };
+    let pend = [], cid = null;        // chosen and not sent; the number is kept until the message is stored, so it never goes twice
+    const drawPend = busy => { $("#cpend").innerHTML = pend.map((f, i) => `<span><bdi>${esc(f.file.name)}</bdi>${sizeAr(f.file.size)}${busy ? "" : `<button type="button" data-i="${i}" aria-label="شيل ${esc(f.file.name)}">×</button>`}</span>`).join("") + (busy && pend.length ? `<span>بيترفع…</span>` : ""); };
+    const addFiles = list => { for (const file of list) {
+        if (pend.length >= FILES_MOST) { toast(`أقصى عدد ${FILES_MOST} ملفات في الرسالة الواحدة`); break; }
+        if (file.size > FILE_MAX) toast("الملف أكبر من 15 ميجا"); else if (!file.size) toast("الملف فاضي"); else pend.push({file, id: null}); }
+      cid = null; drawPend(); };
+    $("#cattach").onclick = () => $("#cfile").click();
+    $("#cfile").onchange = e => { addFiles([...e.target.files]); e.target.value = ""; ta.focus(); };
+    $("#cpend").onclick = e => { const b = e.target.closest("[data-i]"); if (b) { pend.splice(+b.dataset.i, 1); cid = null; drawPend(); } };
+    ta.onpaste = e => { const f = [...(e.clipboardData?.files || [])]; if (f.length && d.files) { e.preventDefault(); addFiles(f); } };
+    ta.addEventListener("input", () => { cid = null; });
     $("#csend").onsubmit = async e => {
-      e.preventDefault(); const text = ta.value.trim(); if (!text) return;
-      $("#cbtn").disabled = true;
-      try { await api(`/chats/${o}`, {method: "POST", body: JSON.stringify({text, clientId: crypto.randomUUID()})}); ta.value = ""; ta.oninput(); await refresh(true); }
-      catch (x) { toast(x.message); } finally { $("#cbtn").disabled = false; ta.focus(); }
+      e.preventDefault(); const text = ta.value.trim(); if ((!text && !pend.length) || $("#cbtn").disabled) return;
+      $("#cbtn").disabled = $("#cattach").disabled = true; drawPend(true);
+      try {
+        for (const f of pend) if (!f.id) f.id = (await api("/files", {method: "POST", body: f.file, headers: {"Content-Type": "application/octet-stream", "X-File-Name": encodeURIComponent(f.file.name)}})).id;
+        await api(`/chats/${o}`, {method: "POST", body: JSON.stringify({text, clientId: cid ||= crypto.randomUUID(), files: pend.map(f => f.id)})});
+        pend = []; cid = null; if (sel === o) { ta.value = ""; ta.oninput(); } await refresh(true);
+      } catch (x) { toast(x.message); }
+      finally { if (sel === o && $("#cbtn")) { $("#cbtn").disabled = $("#cattach").disabled = false; drawPend(); ta.focus(); } }
     };
     await refresh(true); ta.focus();
   };
@@ -2321,7 +2508,9 @@ async function peerChatsPage(main) {
       <ul id="plist" aria-label="محادثات الموظفين"></ul></div>
     <section class="pane" id="ppane"><div class="none">اختار محادثة من القايمة عشان تقراها.</div></section></div>
   <section class="card" style="margin-top:16px"><h2>سجل المكالمات بين الموظفين</h2>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="سجل المكالمات"><table><thead><tr><th>الوقت</th><th>من</th><th>إلى</th><th>النوع</th><th>النتيجة</th><th>المدة</th></tr></thead><tbody id="pcalls"></tbody></table></div></section>`;
+    <div class="table-wrap" tabindex="0" role="region" aria-label="سجل المكالمات"><table><thead><tr><th>الوقت</th><th>من</th><th>إلى</th><th>النوع</th><th>النتيجة</th><th>المدة</th></tr></thead><tbody id="pcalls"></tbody></table></div></section>
+  <section class="card" style="margin-top:16px"><h2>المكالمات الجماعية</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="المكالمات الجماعية"><table><thead><tr><th>الوقت</th><th>بدأها</th><th>النوع</th><th>المشاركين</th><th>المدة</th></tr></thead><tbody id="pgroups"></tbody></table></div></section>`;
   const nm = (o, n) => n ? esc(n) : `<span class="ltr">${o}</span>`;
   let sel = null;
   const match = (q, ...xs) => !q || xs.some(x => String(x ?? "").includes(q));
@@ -2336,6 +2525,10 @@ async function peerChatsPage(main) {
     $("#pcalls").innerHTML = calls.length ? calls.map(c => `<tr><td><span class="ltr">${esc(c.at.slice(0, 16).replace("T", " "))}</span></td><td>${nm(c.from, c.fromName)}</td><td>${nm(c.to, c.toName)}</td>
         <td>${esc(c.kindLabel)}</td><td>${esc(c.endLabel || "جارية")}</td><td>${c.seconds != null ? `<span class="ltr">${dur(c.seconds)}</span>` : "—"}</td></tr>`).join("")
       : `<tr><td colspan="6" class="empty">مفيش مكالمات</td></tr>`;
+    const groups = (d.groups || []).filter(g => match(q, ...g.members.flatMap(m => [m.oracle, m.name])));
+    $("#pgroups").innerHTML = groups.length ? groups.map(g => `<tr><td><span class="ltr">${esc(g.at.slice(0, 16).replace("T", " "))}</span></td><td>${nm(g.host, g.hostName)}</td><td>${g.kind === "video" ? "فيديو" : "صوت"}</td>
+        <td style="white-space:normal">${g.members.map(m => `${nm(m.oracle, m.name)} (${esc(m.resultLabel)})`).join("، ")}</td><td>${g.seconds != null ? `<span class="ltr">${dur(g.seconds)}</span>` : "جارية"}</td></tr>`).join("")
+      : `<tr><td colspan="5" class="empty">مفيش مكالمات جماعية</td></tr>`;
   };
   const open = async (a, b) => {
     sel = a + "-" + b; drawList();
@@ -2350,9 +2543,9 @@ async function peerChatsPage(main) {
           const head = x.at.slice(0, 10) !== day ? (day = x.at.slice(0, 10), `<div class="day">${dayLabel(x.at)}</div>`) : "";
           const who = x.from === a ? th.a : th.b;
           if (x.t === "c") return head + `<div class="callrow">${svg(ICON[x.kind === "video" ? "video" : "phone"])}${esc(x.kindLabel)} من ${nm(x.from, who.name)}، ${x.seconds != null ? `<span class="ltr">${dur(x.seconds)}</span>` : esc(x.endLabel || "جارية")} ${hm(x.at)}</div>`;
-          return head + `<div class="bubble ${x.from === a ? "them" : "me"}"><b style="display:block;font-size:12.5px">${nm(x.from, who.name)}</b>${esc(x.text)}<small>${hm(x.at)}${ticks(x)}</small></div>`;
+          return head + `<div class="bubble ${x.from === a ? "them" : "me"}"><b style="display:block;font-size:12.5px">${nm(x.from, who.name)}</b>${msgBody(x)}<small>${hm(x.at)}${ticks(x)}</small></div>`;
         }).join("") : `<div class="none">مفيش رسايل، مكالمات بس.</div>`}</div>`;
-      const box = $("#pmsgs"); box.scrollTop = box.scrollHeight;
+      const box = $("#pmsgs"); fillFiles(box); box.scrollTop = box.scrollHeight;
       $("#pref").onclick = () => open(a, b);
     } catch (x) { $("#ppane").innerHTML = `<div class="none">${esc(x.message)}</div>`; }
   };
@@ -2389,8 +2582,8 @@ const Call = {
     await this.pc.setLocalDescription(await this.pc.createOffer()); await this.gathered(this.pc);
     if (!this.c) return;
     try { Object.assign(this.c, await api("/call", {method: "POST", body: JSON.stringify({action: "start", officer, kind, sdp: this.pc.localDescription.sdp})})); }
-    catch (e) { toast(e.message); return this.finish(null); }
-    this.paint(); ping();
+    catch (e) { toast(e.message); this.finish(null); if (e.message.startsWith("المسؤول في مكالمة")) this.tone("busy"); return; }
+    this.since = Date.now(); this.paint(); ping();
   },
   async update(c) {
     if (!c) { if (this.c && this.c.id && this.c.state !== "ended") this.finish("انتهت المكالمة"); return; }
@@ -2400,7 +2593,7 @@ const Call = {
     if (c.state === "active" && !c.incoming && this.pc && !this.pc.remoteDescription && c.answer) {
       try { await this.pc.setRemoteDescription({type: "answer", sdp: c.answer}); } catch (e) { toast("تعذّر توصيل المكالمة"); return this.hangup(); }
     }
-    if (c.state === "ended") return this.finish(c.end === "done" ? "انتهت المكالمة" : c.endLabel ? "المكالمة " + c.endLabel : "انتهت المكالمة");
+    if (c.state === "ended") { this.finish(c.end === "done" ? "انتهت المكالمة" : c.endLabel ? "المكالمة " + c.endLabel : "انتهت المكالمة"); if (c.end === "declined" && !c.incoming) this.tone("busy"); return; }
     this.paint();
   },
   async answer() {
@@ -2430,6 +2623,22 @@ const Call = {
       o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 0.95); } catch (e) {} };
     beep(); this.ringTimer = setInterval(() => { beep(); document.title = document.title.startsWith("☎") ? TITLE[current] + " | Microfinance 365" : "☎ مكالمة واردة"; }, 1600);
   },
+  // What the caller hears until the answer: "ring", "away" (the phone has not been reached) or "busy" (a few seconds)
+  toneNow: null, toneTimer: null, toneOn: [],
+  tone(kind) {
+    if (kind === this.toneNow && kind !== "busy") return;
+    clearInterval(this.toneTimer); this.toneTimer = null; this.toneNow = kind === "busy" ? null : kind;
+    this.toneOn.forEach(o => { try { o.stop(); } catch (e) {} }); this.toneOn = [];
+    if (!kind) return;
+    const note = (hz, at, long) => { try { const ac = this.ac ||= new AudioContext(), o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at;
+      o.frequency.value = hz; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.1, t + 0.02); g.gain.setValueAtTime(0.1, t + long - 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + long); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + long); this.toneOn.push(o); } catch (e) {} };
+    const [every, round] = kind === "away" ? [3000, () => { note(950, 0, .33); note(1400, .34, .33); note(1800, .68, .33); }]
+      : kind === "busy" ? [1000, () => note(425, 0, .5)] : [5000, () => note(425, 0, 1.2)];
+    round(); let n = 1;
+    this.toneTimer = setInterval(() => { if (kind === "busy" && ++n > 3) return clearInterval(this.toneTimer); this.toneOn = []; round(); }, every);
+  },
+  away() { return this.c?.reached === false && this.since && Date.now() - this.since > 15000; },
   show() {
     if (this.dl) this.dl.remove();
     const c = this.c;
@@ -2444,6 +2653,7 @@ const Call = {
   paint() {
     const c = this.c, dl = this.dl; if (!c || !dl) return;
     const name = c.name || String(c.officer);
+    this.tone(c.state === "ringing" && !c.incoming ? (this.away() ? "away" : "ring") : null);
     $(".av", dl).textContent = name.trim().charAt(0); $(".nm", dl).textContent = name;
     const lv = $(".local", dl); if (this.local && lv.srcObject !== this.local) lv.srcObject = this.local;
     const live = c.state === "active" && this.t0;
@@ -2451,7 +2661,7 @@ const Call = {
     lv.style.display = this.local && c.kind === "video" ? "" : "none";
     $(".s1", dl).textContent = (c.kind === "video" ? "مكالمة فيديو" : "مكالمة صوتية") + (c.incoming ? " واردة من " : " مع ") + name;
     $(".s2", dl).innerHTML = live ? `<span class="ltr">${dur(Math.round((Date.now() - this.t0) / 1000))}</span>`
-      : c.state === "ringing" ? (c.incoming ? "بيرن…" : "بيرن عند المسؤول… (لازم يكون التطبيق مفتوح عنده)")
+      : c.state === "ringing" ? (c.incoming ? "بيرن…" : this.away() ? "مش قادرين نوصل لموبايله. ممكن يكون من غير نت أو Tailscale مقفول" : c.reached === false ? "بيتصل…" : "بيرن عند المسؤول…")
       : c.state === "active" || c.state === "connecting" ? "بيوصّل…" : c.state === "starting" ? "بيجهّز المايك" + (c.kind === "video" ? " والكاميرا…" : "…") : "";
     const ctl = $(".ctl", dl);
     const want = c.state === "ringing" && c.incoming && !this.pc ? "in" : "on";
@@ -2467,7 +2677,7 @@ const Call = {
     }
   },
   finish(msg) {
-    this.ring(false); clearInterval(this.tick);
+    this.ring(false); this.tone(null); this.since = 0; clearInterval(this.tick);
     (this.local?.getTracks() || []).forEach(t => t.stop());
     try { this.pc?.close(); } catch (e) {}
     if (this.dl) { this.dl.close(); this.dl.remove(); }
