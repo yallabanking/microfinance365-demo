@@ -1139,7 +1139,7 @@ async function editUser(o, all, done) {
       <p class="muted wide" style="font-size:13px;margin:0">سيب الخانة فاضية عشان ترجع لقيمة الملف. الاسم والفرع والمدير محتاجين «طبّق التعديلات».</p>
       <fieldset class="wide" style="margin:0"><legend>ميزات لهذا المستخدم (بتوصل فورًا)</legend>
         ${Object.entries(d.featureLabels).map(([k, l]) => { const cur = v.features && k in v.features ? String(v.features[k]) : "";
-          return `<label class="switch"><span>${esc(l)}</span><select data-uf="${k}"><option value="" ${cur === "" ? "selected" : ""}>زي باقي الناس</option><option value="true" ${cur === "true" ? "selected" : ""}>شغالة</option><option value="false" ${cur === "false" ? "selected" : ""}>موقوفة</option></select></label>`; }).join("")}</fieldset>
+          return `<label class="switch"><span>${esc(l)}</span><select data-uf="${k}"><option value="" ${cur === "" ? "selected" : ""}>${d.roleOff.includes(k) ? "مقفولة حسب دوره" : "زي باقي الناس"}</option><option value="true" ${cur === "true" ? "selected" : ""}>شغالة</option><option value="false" ${cur === "false" ? "selected" : ""}>موقوفة</option></select></label>`; }).join("")}</fieldset>
       <div class="wide row"><b>كلمة المرور:</b> ${d.password === "set" ? "متضبطة" : d.password === "temp" ? "مؤقتة ولسه ما اتغيرتش" : "مفيش"}
         <button class="btn ghost small" id="epw">إصدار كلمة مرور مؤقتة</button>${d.password ? '<button class="btn danger small" id="eclr">مسح كلمة المرور</button>' : ""}</div>
       <div class="wide hidden" id="pwbox"></div></div>
